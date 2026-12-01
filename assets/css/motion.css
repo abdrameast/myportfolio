@@ -1,0 +1,327 @@
+/* =====================================================================
+   Aly-Ba Dramé · Fondations du mouvement
+   Défilement fluide (Lenis), variables animables du MaskReveal,
+   réduction des animations. Les primitives (MaskReveal, montée des
+   textes) s'y ajoutent en phase 3, toujours sous html.anim.
+
+   Règle critique : aucune règle de ce fichier ne pose de transform,
+   clip-path, filter, perspective ou will-change persistant sur un
+   ancêtre de #minitrack-app (plein écran, modale et tiroir de la démo).
+   ===================================================================== */
+
+/* ------------------------------------------------------------------ */
+/*  Défilement fluide : Lenis 1.0.42 (instance partagée, core/lenis.js) */
+/* ------------------------------------------------------------------ */
+html.lenis,
+html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+/* Zones à défilement interne (#minitrack-app, #menu…) : défilement natif. */
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ------------------------------------------------------------------ */
+/*  MaskReveal : bords haut gauche / haut droit du polygone            */
+/*  Enregistrés pour être animables (bord incliné possible).           */
+/* ------------------------------------------------------------------ */
+@property --left-y {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --right-y {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+/* Révélation par la croix : demi-épaisseur des bras (0 % caché, 50 % plein cadre). */
+@property --cross {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Montée des blocs [data-reveal] (core/motion.js → revealBlocks)     */
+/*  Décalage horizontal (left / right) réservé aux écrans larges :     */
+/*  sur mobile, il élargissait la page avant la révélation (A4).       */
+/* ------------------------------------------------------------------ */
+html.anim [data-reveal] { opacity: 0; transform: translateY(90px); }
+html.anim [data-reveal="scale"] { transform: scale(0.94); }
+@media (min-width: 1024px) {
+  html.anim [data-reveal="left"] { transform: translateX(-40px); }
+  html.anim [data-reveal="right"] { transform: translateX(40px); }
+}
+html.anim [data-reveal].is-revealed { opacity: 1; transform: none; }
+
+/* ------------------------------------------------------------------ */
+/*  MaskReveal [data-mask] > .mask__inner (core/motion.js → maskReveal) */
+/*  Le haut du polygone suit --left-y / --right-y (bord incliné        */
+/*  possible) ; l'intérieur part de scale(1.3), comme une caméra qui   */
+/*  se pose. À la fin, .is-revealed rend l'élément neutre : plus de    */
+/*  clip-path ni de transform.                                         */
+/*  Variantes : "" (défaut), "card", "angled" (déclenchées au          */
+/*  défilement) ; "row" et "cross" (au survol d'un [data-mask-hover],  */
+/*  desktop à pointeur fin uniquement, visibles d'office au toucher).  */
+/* ------------------------------------------------------------------ */
+.mask__inner { display: block; }
+
+/* États de départ seulement tant que .is-revealed n'est pas posée : une
+   fois révélé, l'élément retrouve son rendu naturel. */
+:is(html.anim, html.pd-anim) [data-mask]:not([data-mask="row"], [data-mask="cross"], .is-revealed) {
+  --left-y: 100%;
+  --right-y: 100%;
+  clip-path: polygon(0 var(--left-y), 100% var(--right-y), 100% 100%, 0 100%);
+  /* clip-path masque l'intérieur agrandi sans limiter le défilement : sans
+     overflow, l'image à scale(1.2) élargissait la page sur mobile. */
+  overflow: hidden;
+}
+:is(html.anim, html.pd-anim) [data-mask]:not([data-mask="row"], [data-mask="cross"], .is-revealed) > .mask__inner { transform: scale(1.3); }
+:is(html.anim, html.pd-anim) [data-mask="card"]:not(.is-revealed) > .mask__inner { transform: scale(1.2); }
+:is(html.anim, html.pd-anim) [data-mask]:not([data-mask="row"], [data-mask="cross"], .is-revealed) [data-mask-caption] { opacity: 0; }
+
+@media (hover: hover) and (pointer: fine) {
+  /* Survol de ligne : 0,6 s à l'entrée, 0,3 s à la sortie. */
+  :is(html.anim, html.pd-anim) [data-mask="row"] {
+    --left-y: 100%;
+    --right-y: 100%;
+    clip-path: polygon(0 var(--left-y), 100% var(--right-y), 100% 100%, 0 100%);
+    transition: --left-y var(--dur-row) var(--ease-in-out), --right-y var(--dur-row) var(--ease-in-out);
+  }
+  :is(html.anim, html.pd-anim) [data-mask-hover]:hover [data-mask="row"],
+  :is(html.anim, html.pd-anim) [data-mask-hover]:focus-within [data-mask="row"] {
+    --left-y: 0%;
+    --right-y: 0%;
+    transition-duration: var(--dur-hover);
+  }
+
+  /* Révélation par la croix : polygone en forme de « + » qui s'élargit
+     jusqu'au plein cadre (CSS pur, sans clipPath SVG à dupliquer). */
+  :is(html.anim, html.pd-anim) [data-mask="cross"] {
+    --cross: 0%;
+    clip-path: polygon(
+      calc(50% - var(--cross)) 0, calc(50% + var(--cross)) 0,
+      calc(50% + var(--cross)) calc(50% - var(--cross)), 100% calc(50% - var(--cross)),
+      100% calc(50% + var(--cross)), calc(50% + var(--cross)) calc(50% + var(--cross)),
+      calc(50% + var(--cross)) 100%, calc(50% - var(--cross)) 100%,
+      calc(50% - var(--cross)) calc(50% + var(--cross)), 0 calc(50% + var(--cross)),
+      0 calc(50% - var(--cross)), calc(50% - var(--cross)) calc(50% - var(--cross))
+    );
+    transition: --cross var(--dur-row) var(--ease-in-out);
+  }
+  :is(html.anim, html.pd-anim) [data-mask-hover]:hover [data-mask="cross"],
+  :is(html.anim, html.pd-anim) [data-mask-hover]:focus-within [data-mask="cross"] {
+    --cross: 50%;
+    transition-duration: var(--dur-hover);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Montée des titres [data-split] (core/motion.js → textRise)         */
+/*  Lignes posées par le découpeur maison, puis le HTML d'origine est  */
+/*  restauré à la fin de l'animation. Lignes aria-hidden : une copie   */
+/*  du texte (.split-sr) reste lue par les lecteurs d'écran.           */
+/* ------------------------------------------------------------------ */
+.split-line {
+  display: block;
+  overflow: hidden;
+  /* Marge pour les jambages (g, p, j) sans décaler la mise en page. */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.split-line__inner { display: block; }
+.split-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+:is(html.anim, html.pd-anim) [data-split] .split-line__inner { transform: translateY(100%); }
+
+
+/* ------------------------------------------------------------------ */
+/*  Transitions entre pages : View Transitions cross-document (CSS pur, */
+/*  compatible CSP). Le visuel d'un projet sur l'accueil (ou dans    */
+/*  « Projet suivant ») et le visuel héros de sa page partagent un nom : */
+/*  le navigateur anime l'un vers l'autre. Repli (navigateurs sans    */
+/*  support) : calque .pt-layer piloté par core/transition.js.          */
+/* ------------------------------------------------------------------ */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+.vt-systrack { view-transition-name: proj-systrack; }
+.vt-askills { view-transition-name: proj-askills; }
+.vt-erp { view-transition-name: proj-erp; }
+.vt-borne { view-transition-name: proj-borne; }
+::view-transition-group(proj-systrack),
+::view-transition-group(proj-askills),
+::view-transition-group(proj-erp),
+::view-transition-group(proj-borne) {
+  animation-duration: 1.2s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.45s; }
+
+.pt-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pt-layer > * { width: 100%; height: 100%; margin: 0; border-radius: 0; }
+/* Seules les captures remplissent le calque ; un logo SVG (maquette SysTrack) garde sa
+   taille, sinon il s'étirait en plein écran pendant la transition. */
+.pt-layer img:not([src$=".svg"]) { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+/* ------------------------------------------------------------------ */
+/*  Intro du premier chargement (accueil, core/intro.js)               */
+/*  N'existe que sous html.intro-play, posée avant le premier rendu    */
+/*  par core/intro-gate.js : desktop à pointeur fin, une fois par      */
+/*  session, jamais en mouvement réduit. Sans JS : display: none.      */
+/*  Fond inversé ; la fenêtre centrée est un trou dans ce fond (ombre  */
+/*  portée géante), le hero 3D vit dessous. Déroulé, 1,8 s en tout :   */
+/*  0 → 1,05 s : quatre fragments sautent entre les coins d'une grille */
+/*  invisible (coins de l'écran, puis coins de la fenêtre) ;           */
+/*  1,05 → 1,8 s : la fenêtre s'ouvre en plein écran et le nœud 3D     */
+/*  glisse à sa place. Tout bouge par transformation : aucun décalage  */
+/*  de mise en page (CLS). Filets : l'écran se masque seul à 2,3 s et  */
+/*  le voile du hero tombe à 2,4 s, même si les modules ne s'exécutent */
+/*  pas.                                                               */
+/* ------------------------------------------------------------------ */
+.intro { display: none; }
+/* Courbe partagée par la fenêtre et le nœud 3D (qui n'est pas dans .intro). */
+html.intro-play { --intro-ease: cubic-bezier(0.76, 0, 0.24, 1); }   /* power4.inOut */
+html.intro-play .intro {
+  /* Fenêtre : même marge sur les deux axes, donc même proportion que l'écran,
+     pour qu'un agrandissement uniforme (scale) la mène au plein écran. */
+  --intro-m: 27%;
+  --intro-mx: 27cqw;
+  --intro-my: 27cqh;
+  --intro-open-scale: 2.174;                          /* 100 % / 46 % */
+  --intro-g: 1.5rem;                                  /* gouttière des coins de l'écran */
+  --intro-gap: 0.75rem;                               /* écart aux coins de la fenêtre */
+  /* Huit coins (translate des fragments : % = taille du fragment, cq = écran). */
+  --c-otl: var(--intro-g) var(--intro-g);
+  --c-otr: calc(100cqw - var(--intro-g) - 100%) var(--intro-g);
+  --c-obr: calc(100cqw - var(--intro-g) - 100%) calc(100cqh - var(--intro-g) - 100%);
+  --c-obl: var(--intro-g) calc(100cqh - var(--intro-g) - 100%);
+  --c-wtl: var(--intro-mx) calc(var(--intro-my) - var(--intro-gap) - 100%);
+  --c-wtr: calc(100cqw - var(--intro-mx) - 100%) calc(var(--intro-my) - var(--intro-gap) - 100%);
+  --c-wbr: calc(100cqw - var(--intro-mx) - 100%) calc(100cqh - var(--intro-my) + var(--intro-gap));
+  --c-wbl: var(--intro-mx) calc(100cqh - var(--intro-my) + var(--intro-gap));
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 3000;                                      /* au-dessus de la nav et du calque de transition, sous le curseur */
+  overflow: hidden;
+  container-type: size;
+  color: var(--text-invert);
+  cursor: pointer;
+  transition: opacity 0.25s var(--ease-out);
+  animation: intro-failsafe 0s linear 2.3s forwards;
+}
+.intro.is-skipping { opacity: 0; }
+.intro__window {
+  position: absolute;
+  inset: var(--intro-m);
+  border-radius: 1.25rem;
+  box-shadow: 0 0 0 200vmax var(--bg-invert);
+  animation: intro-open 0.75s var(--intro-ease) 1.05s both;
+}
+.intro__frag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  font: 400 0.75rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: 1.05s step-end both;
+}
+.intro__frag--1 { animation-name: intro-frag-1; }
+.intro__frag--2 { animation-name: intro-frag-2; }
+.intro__frag--3 { animation-name: intro-frag-3; }
+.intro__frag--4 { animation-name: intro-frag-4; }
+
+/* Voile du hero : son texte reste masqué tant que la fenêtre n'est pas ouverte
+   (core/intro.js retire html.intro-play, puis l'entrée GSAP du hero démarre). */
+html.intro-play [data-hero] { animation: intro-veil 2.4s; }
+/* Le nœud 3D part du centre de la fenêtre, réduit, puis grandit et glisse à sa place
+   pendant l'ouverture. */
+html.intro-play .hero__canvas { animation: intro-canvas 0.75s var(--intro-ease) 1.05s both; }
+
+/* Ouverture par transformation seulement (ni top, ni width : aucun décalage de mise
+   en page compté dans le CLS). Le rayon décroît pendant que l'échelle grandit. */
+@keyframes intro-open {
+  to { scale: var(--intro-open-scale); border-radius: 0; }
+}
+/* Le décalage ramène le centre du canvas au centre de l'écran : -21 % de sa largeur
+   de 768 à 1023 px (centre à 65 % du hero), -11,3 % au-delà (centre à 57 %).
+   À 0,5, le logo tient en entier dans la fenêtre. */
+@media (min-width: 1024px) { html.intro-play { --intro-canvas-x: -11.3%; } }
+@keyframes intro-canvas {
+  from { translate: var(--intro-canvas-x, -21%) 0; scale: 0.5; }
+  to { translate: 0 0; scale: 1; }
+}
+@keyframes intro-veil {
+  from, to { opacity: 0; }
+}
+@keyframes intro-failsafe {
+  to { visibility: hidden; pointer-events: none; }
+}
+/* Chaque fragment saute de trois coins à chaque temps : écran → fenêtre → écran →
+   fenêtre, puis disparaît quand la fenêtre s'ouvre (translate : pas de CLS). */
+@keyframes intro-frag-1 {
+  0% { translate: var(--c-otl); }
+  24% { translate: var(--c-wtr); }
+  48% { translate: var(--c-obl); }
+  72% { translate: var(--c-wtl); }
+  100% { translate: var(--c-wtl); opacity: 0; }
+}
+@keyframes intro-frag-2 {
+  0% { translate: var(--c-otr); }
+  24% { translate: var(--c-wbr); }
+  48% { translate: var(--c-otl); }
+  72% { translate: var(--c-wtr); }
+  100% { translate: var(--c-wtr); opacity: 0; }
+}
+@keyframes intro-frag-3 {
+  0% { translate: var(--c-obr); }
+  24% { translate: var(--c-wbl); }
+  48% { translate: var(--c-otr); }
+  72% { translate: var(--c-wbr); }
+  100% { translate: var(--c-wbr); opacity: 0; }
+}
+/* L'heure arrive au deuxième temps (core/nav.js l'a écrite entre-temps). */
+@keyframes intro-frag-4 {
+  0% { translate: var(--c-obl); opacity: 0; }
+  24% { translate: var(--c-wtl); opacity: 1; }
+  48% { translate: var(--c-obr); opacity: 1; }
+  72% { translate: var(--c-wbl); opacity: 1; }
+  100% { translate: var(--c-wbl); opacity: 0; }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Réduction des animations : état final identique, sans mouvement    */
+/*  (html.anim n'est d'ailleurs jamais posée dans ce cas).             */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  html.anim [data-reveal],
+  :is(html.anim, html.pd-anim) [data-mask] > .mask__inner,
+  :is(html.anim, html.pd-anim) [data-split] .split-line__inner { opacity: 1 !important; transform: none !important; }
+  :is(html.anim, html.pd-anim) [data-mask] { clip-path: none !important; }
+  /* Intro : jamais en mouvement réduit (core/intro-gate.js ne la lance déjà pas). */
+  .intro { display: none !important; }
+  html.intro-play [data-hero],
+  html.intro-play .hero__canvas { animation: none !important; }
+}

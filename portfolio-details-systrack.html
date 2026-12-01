@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>SysTrack : ERP de gestion de stock (React / Node / PostgreSQL), Aly-Ba Dramé</title>
+    <meta name="description" content="SysTrack : ERP métier de gestion de stock, de préparation de matériel et de suivi des consommations par projet. React 19, TypeScript, Node/Express, Prisma, PostgreSQL, Logto OIDC, Docker. Démo interactive MiniTrack jouable en ligne." />
+    <meta name="keywords" content="SysTrack, MiniTrack, gestion de stock, ERP, React, TypeScript, Node.js, Prisma, PostgreSQL, Docker, Logto, OIDC, Aly-Ba Dramé" />
+
+    <!-- Partage (Open Graph) et couleur de l'interface du navigateur -->
+    <link rel="canonical" href="https://dramealyba-portfolio.vercel.app/portfolio-details-systrack.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Aly-Ba Dramé" />
+    <meta property="og:url" content="https://dramealyba-portfolio.vercel.app/portfolio-details-systrack.html" />
+    <meta property="og:title" content="SysTrack : ERP métier de gestion de stock, Aly-Ba Dramé" />
+    <meta property="og:description" content="Application web complète de gestion de stock par projet, avec une démo interactive (MiniTrack) jouable directement dans le navigateur." />
+    <meta property="og:image" content="https://dramealyba-portfolio.vercel.app/assets/img/og/og-systrack.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SysTrack, ERP de gestion de stock, avec sa démo MiniTrack" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+
+    <!-- Favicons -->
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="assets/img/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+
+    <!-- Fonts -->
+    <link rel="preload" href="assets/vendor/tex-gyre-heros-2.004/texgyreheros-bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+    <!-- Icons + styles -->
+    <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/portfolio.css" />
+    <link rel="stylesheet" href="assets/css/portfolio-details.css" />
+    <link rel="stylesheet" href="assets/css/motion.css" />
+    <noscript><link rel="stylesheet" href="assets/css/nojs.css" /></noscript>
+    <link rel="stylesheet" href="assets/css/minitrack.css" />
+  </head>
+
+  <body>
+    <!-- Lien d'évitement : premier arrêt du clavier, visible seulement au focus -->
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <!-- Curseur personnalisé (desktop à pointeur fin uniquement) -->
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="cursor cursor--ring" aria-hidden="true"></div>
+
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Navigation : barre en haut de page, pilule de verre au défilement -->
+    <header class="nav" id="nav">
+      <div class="nav__inner">
+        <span class="nav__glass" aria-hidden="true"></span>
+        <div class="nav__start">
+          <button class="nav__menu" id="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+            <span class="nav__menu-icon" aria-hidden="true"></span>
+            <span class="nav__menu-label" aria-hidden="true"><span>Menu</span><span>Fermer</span></span>
+          </button>
+          <a class="nav__back" href="index.html#projects" data-cursor>Projets</a>
+        </div>
+        <a href="index.html" class="brand" data-cursor>Aly-Ba Dramé</a>
+        <div class="nav__end">
+          <p class="nav__clock"><span class="sr-only">Disponible. Heure à Paris :</span> <span data-clock>Paris</span></p>
+          <button class="nav__icon nav__theme" type="button" aria-label="Thème sombre" aria-pressed="true"><i class="bi bi-circle-half" aria-hidden="true"></i></button>
+          <a class="nav__icon nav__contact" href="index.html#contact" aria-label="Me contacter"><i class="bi bi-envelope" aria-hidden="true"></i></a>
+          <a class="nav__cv" href="assets/cv/cv-aly-ba-drame.pdf" target="_blank" rel="noopener" data-cursor-text="Ouvrir"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> CV<span class="sr-only"> (PDF, 77 Ko, s’ouvre dans un nouvel onglet)</span></a>
+          <a class="nav__cta" href="index.html#contact" data-cursor>Me contacter</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Menu : panneau plein écran en thème inversé (bouton, Échap ou lien pour fermer) -->
+    <div class="menu dark" id="menu" data-lenis-prevent>
+      <div class="menu__inner">
+        <nav class="menu__col menu__col--links" aria-label="Menu principal">
+          <a class="menu__back" href="index.html#projects">Retour aux projets</a>
+          <ol class="menu__links">
+            <li><a href="index.html#hero">Accueil</a></li>
+            <li><a href="index.html#about">À propos</a></li>
+            <li><a href="index.html#skills">Compétences</a></li>
+            <li><a href="index.html#parcours">Parcours</a></li>
+            <li><a href="index.html#projects">Projets</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ol>
+          <p class="menu__label">Projets</p>
+          <ul class="menu__projects">
+            <li><a class="menu__pill" href="portfolio-details-systrack.html" aria-current="page">SysTrack</a></li>
+            <li><a class="menu__pill" href="portfolio-details.html">Askills</a></li>
+            <li><a class="menu__pill" href="portfolio-details-erp.html">AutoManage ERP</a></li>
+            <li><a class="menu__pill" href="portfolio-details-borne.html">Borne C#</a></li>
+            <li><a class="menu__pill" href="index.html#projects">Pylote</a></li>
+          </ul>
+        </nav>
+        <div class="menu__window" aria-hidden="true">
+          <div class="menu__visual"></div>
+          <p class="menu__caption">Développeur full-stack<br />Alternance, rentrée 2026</p>
+        </div>
+        <div class="menu__col menu__col--cards">
+          <a class="menu__card menu__card--demo" href="portfolio-details-systrack.html#minitrack" data-cursor-text="Tester">
+            <span class="menu__card-k">SysTrack</span>
+            <span class="menu__card-t">Essayer la démo</span>
+            <span class="menu__card-d">MiniTrack reproduit l'ERP dans le navigateur, sans serveur.</span>
+          </a>
+          <div class="menu__card menu__card--cv">
+            <span class="menu__card-k">CV, PDF, 77 Ko</span>
+            <span class="menu__card-t">Mon CV</span>
+            <span class="menu__cv-actions">
+              <a class="menu__cv-btn" href="assets/cv/cv-aly-ba-drame.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Voir<span class="sr-only"> le CV (PDF, 77 Ko, s’ouvre dans un nouvel onglet)</span></a>
+              <a class="menu__cv-btn" href="assets/cv/cv-aly-ba-drame.pdf" download="CV_Aly-Ba_Drame_2026_Developpeur_FullStack.pdf"><i class="bi bi-download" aria-hidden="true"></i> Télécharger<span class="sr-only"> le CV (PDF, 77 Ko)</span></a>
+            </span>
+          </div>
+          <a class="menu__card" href="https://www.linkedin.com/in/aly-ba-drame-282735309/" target="_blank" rel="noopener" data-cursor-text="Ouvrir">
+            <span class="menu__card-k">Réseau</span>
+            <span class="menu__card-t">LinkedIn</span>
+          </a>
+          <button class="menu__theme nav__theme" type="button" aria-label="Thème sombre" aria-pressed="true"><i class="bi bi-circle-half" aria-hidden="true"></i> Thème clair / sombre</button>
+          <div class="menu__foot">
+            <a href="mailto:dramealyba@gmail.com">dramealyba@gmail.com</a>
+            <a href="tel:+33782306535">+33 7 82 30 65 35</a>
+            <span>Paris, France</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main id="contenu" tabindex="-1">
+      <!-- ===================== HERO ===================== -->
+      <section class="pd-hero" data-theme="auto">
+        <div class="wrap">
+          <nav class="pd-breadcrumb" aria-label="Fil d'Ariane">
+            <a href="index.html">Accueil</a><span class="sep" aria-hidden="true">/</span>
+            <a href="index.html#projects">Projets</a><span class="sep" aria-hidden="true">/</span>
+            <span class="current">SysTrack</span>
+          </nav>
+          <h1 class="pd-hero__title" data-split>SysTrack</h1>
+          <p class="pd-hero__lead">
+            Un ERP métier complet de gestion de stock, de
+            préparation de matériel et de suivi des consommations
+            par projet : du catalogue d'équipements aux bons de
+            livraison Excel, en passant par les kits métier, les RMA et un journal
+            d'audit intégral. Conçu, développé et conteneurisé de bout en bout.
+          </p>
+          <dl class="pd-meta">
+            <div><dt>Type</dt><dd>ERP web métier</dd></div>
+            <div><dt>Contexte</dt><dd>Entreprise, Assystem, 2024 – 2026</dd></div>
+            <div><dt>Stack</dt><dd>React 19, TypeScript, Node / Express, Prisma, PostgreSQL, Docker</dd></div>
+          </dl>
+          <div class="pd-hero__actions">
+            <a href="#minitrack" class="btn btn--primary" data-cursor-text="Tester"><i class="bi bi-play-circle" aria-hidden="true"></i> Tester la démo MiniTrack</a>
+            <span class="pd-status">Projet d'entreprise, Assystem, 2024 – 2026</span>
+          </div>
+        </div>
+        <div class="wrap">
+          <figure class="pd-cover vt-systrack" data-mask="angled">
+            <div class="mask__inner">
+              <img class="pd-cover__banner" src="assets/img/portfolio/systrack-banner-960.webp" srcset="assets/img/portfolio/systrack-banner-480.webp 480w, assets/img/portfolio/systrack-banner-960.webp 960w, assets/img/portfolio/systrack-banner.webp 1600w" sizes="(min-width: 1440px) 1392px, 100vw" alt="SysTrack : ERP, pilotage, performance" fetchpriority="high" width="1600" height="875" decoding="async" />
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===================== DÉMO MINITRACK ===================== -->
+      <section class="demo-band dark" id="minitrack" data-theme="dark">
+        <div class="demo-wrap">
+          <div class="demo-head">
+            <div>
+              <h2>MiniTrack, SysTrack en miniature</h2>
+            </div>
+            <div>
+              <p>
+                Plutôt que des captures d'écran, voici une réplique jouable
+                de SysTrack, embarquée directement dans cette page. Mêmes écrans, mêmes
+                mécaniques métier, mêmes règles de stock, en version condensée et sans
+                serveur. Filtrez, retirez du matériel, préparez une commande : la démo suit chaque action.
+              </p>
+              <div class="demo-tour">
+                <span><i class="bi bi-1-circle"></i> Changez de projet en haut</span>
+                <span><i class="bi bi-2-circle"></i> Ajoutez au panier &amp; validez</span>
+                <span><i class="bi bi-3-circle"></i> Dépliez un kit métier</span>
+                <span><i class="bi bi-4-circle"></i> Clôturez une préparation</span>
+                <span><i class="bi bi-5-circle"></i> Ouvrez un ticket RMA</span>
+                <span><i class="bi bi-6-circle"></i> Relisez le journal d'audit</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="demo-notice">Démonstration locale, sans connexion. Aucun compte ni mot de passe n'est demandé. Les données de démonstration restent en mémoire dans votre navigateur.</p>
+          <noscript><p>Activez JavaScript pour essayer MiniTrack. La présentation du projet reste accessible ci-dessous.</p></noscript>
+          <div class="demo-stage">
+            <!-- L'application de démonstration est injectée ici par minitrack.js, chargé à
+                 l'approche de la démo par portfolio-details.js (aria-busy jusqu'au montage). -->
+            <div class="mt" id="minitrack-app" data-theme="dark" data-lenis-prevent aria-busy="true" role="application" aria-label="MiniTrack, démonstration interactive de SysTrack"></div>
+            <!-- Façade (téléphones, JS uniquement) : ouvre la démo en plein écran
+                 pour que la page ne reste jamais piégée dans la démo. -->
+            <div class="demo-facade" hidden>
+              <button type="button" class="demo-facade__btn"><i class="bi bi-play-fill" aria-hidden="true"></i> Lancer la démo</button>
+              <p class="demo-facade__hint">Plein écran. Pour revenir à la page, touchez <i class="bi bi-fullscreen-exit" aria-hidden="true"></i> <span class="sr-only">le bouton de sortie du plein écran</span> en haut à droite.</p>
+            </div>
+          </div>
+
+          <div class="demo-caption">
+            <span>MiniTrack, démo hors-ligne : aucune donnée n'est envoyée, tout vit dans votre navigateur.</span>
+            <span>Thème clair / sombre, plein écran et réinitialisation dans la barre du haut.</span>
+          </div>
+
+          <div class="demo-excl">
+            <i class="bi bi-file-earmark-excel"></i>
+            <div>
+              Ce que la démo ne fait pas (volontairement). Dans SysTrack, valider un
+              panier génère un Bon de Livraison Excel conforme au modèle de
+              l'entreprise, et clôturer une préparation produit un Bon de Retrait, le
+              tout numéroté séquentiellement sur une seule série partagée
+              (<span style="font-family:var(--font-mono)">26-034</span>,
+              <span style="font-family:var(--font-mono)">26-035</span>…), avec préfixe
+              paramétrable, modèle importable et historique re-téléchargeable. Cette brique
+              documentaire, très liée aux gabarits internes, reste hors de MiniTrack : ici, la
+              validation se contente de sortir le matériel du stock et d'historiser le mouvement.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== CONTENU ===================== -->
+      <div class="pd-main" data-theme="auto">
+        <div class="container">
+          <div class="pd-layout">
+            <!-- Colonne principale -->
+            <div class="pd-content">
+              <!-- Vue d'ensemble -->
+              <section class="pd-section" data-reveal>
+                <div class="pd-overview">
+                  <h2>Le problème : un stock qui vit dans des fichiers Excel</h2>
+                  <p class="pd-lead">
+                    Suivre du matériel technique réparti sur plusieurs projets, plusieurs
+                    magasins et plusieurs équipes est un exercice où le tableur atteint vite
+                    ses limites : pas d'historique fiable, pas de seuils d'alerte, pas de
+                    traçabilité, et des bons de livraison ressaisis à la main.
+                  </p>
+                  <p>
+                    SysTrack répond à ce besoin par un catalogue d'équipements
+                    global dont le stock est suivi projet par projet :
+                    deux projets partagent la même fiche produit, mais disposent de quantités,
+                    de seuils, de kits et d'historiques totalement indépendants. Chaque
+                    mouvement (retrait, retour, ajustement, RMA) est transactionnel et
+                    historisé (utilisateur, date, quantité, motif, IP, navigateur).
+                  </p>
+                </div>
+              </section>
+
+              <!-- Chiffres -->
+              <section class="pd-section" data-reveal>
+              </section>
+
+              <!-- Architecture -->
+              <section class="pd-section" data-reveal>
+                <header class="pd-section__head"><h3 class="pd-section__title">Une architecture en couches, du navigateur à la base</h3></header>
+                <div class="pd-arch">
+                  <p class="pd-arch__title">Flux d'une requête : du clic à la donnée</p>
+                  <div class="pd-flow">
+                    <div class="pd-node">
+                      <span class="pd-node__icon"><i class="bi bi-window"></i></span>
+                      <div class="pd-node__label">React SPA</div>
+                      <div class="pd-node__sub">TanStack Query</div>
+                    </div>
+                    <div class="pd-arrow"><div class="pd-arrow__line"></div><div class="pd-arrow__label">HTTP / JSON</div></div>
+                    <div class="pd-node">
+                      <span class="pd-node__icon"><i class="bi bi-shield-lock"></i></span>
+                      <div class="pd-node__label">Middlewares</div>
+                      <div class="pd-node__sub">Auth, RBAC, Zod</div>
+                    </div>
+                    <div class="pd-arrow"><div class="pd-arrow__line"></div><div class="pd-arrow__label">Bearer</div></div>
+                    <div class="pd-node">
+                      <span class="pd-node__icon"><i class="bi bi-cpu"></i></span>
+                      <div class="pd-node__label">Services</div>
+                      <div class="pd-node__sub">Règles métier</div>
+                    </div>
+                  </div>
+                  <div class="pd-layers">
+                    <div class="pd-layer"><i class="bi bi-diagram-2"></i><div><div class="pd-layer__t">Repositories</div><div class="pd-layer__s">Accès données isolé (Prisma)</div></div></div>
+                    <div class="pd-layer"><i class="bi bi-database"></i><div><div class="pd-layer__t">PostgreSQL</div><div class="pd-layer__s">Volume persistant, transactions</div></div></div>
+                    <div class="pd-layer"><i class="bi bi-person-badge"></i><div><div class="pd-layer__t">Logto (OIDC)</div><div class="pd-layer__s">SSO, jeton vérifié côté serveur</div></div></div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Stack -->
+              <section class="pd-section" data-reveal>
+                <header class="pd-section__head"><h3 class="pd-section__title">Stack technique</h3></header>
+                <div class="pd-stack">
+                  <div>
+                    <h4>Frontend : expérience utilisateur</h4>
+                    <div class="pd-layer"><i class="bi bi-filetype-tsx"></i><span>React 19, TypeScript, Vite</span></div>
+                    <div class="pd-layer"><i class="bi bi-lightning-charge"></i><span>TanStack Query : cache &amp; synchronisation</span></div>
+                    <div class="pd-layer"><i class="bi bi-palette"></i><span>TailwindCSS, Shadcn/UI (Radix), Framer Motion</span></div>
+                    <div class="pd-layer"><i class="bi bi-clipboard-check"></i><span>React Hook Form + Zod : validation partagée</span></div>
+                  </div>
+                  <div>
+                    <h4>Backend : logique &amp; données</h4>
+                    <div class="pd-layer"><i class="bi bi-hdd-network"></i><span>Node.js, Express, TypeScript</span></div>
+                    <div class="pd-layer"><i class="bi bi-database-gear"></i><span>Prisma ORM, PostgreSQL</span></div>
+                    <div class="pd-layer"><i class="bi bi-shield-check"></i><span>Helmet, CORS, rate limiting, Zod</span></div>
+                    <div class="pd-layer"><i class="bi bi-box"></i><span>Docker Compose, healthchecks, Caddy</span></div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Fonctionnalités -->
+              <section class="pd-section" data-reveal>
+                <header class="pd-section__head"><h3 class="pd-section__title">Ce que fait SysTrack au quotidien</h3></header>
+                <div class="pd-features">
+                  <div class="pd-feature">
+                    <h4>Stock suivi par projet</h4>
+                    <p>Catalogue d'équipements global, quantités et seuils par projet. Un sélecteur global pilote l'ensemble de l'application : équipements, tableau de bord, panier, kits, historique.</p>
+                  </div>
+                  <div class="pd-feature">
+                    <h4>Authentification OIDC &amp; RBAC</h4>
+                    <p>Connexion par redirection Logto (SSO), jeton vérifié côté serveur, provisionnement automatique du compte. Trois rôles : <code>ADMIN</code>, <code>MANAGER</code>, <code>USER</code>, ce dernier limité à ses projets.</p>
+                  </div>
+                  <div class="pd-feature">
+                    <h4>Bons de livraison &amp; de retrait</h4>
+                    <p>Génération automatique de documents Excel au modèle de l'entreprise, numérotation séquentielle commune BL / BR, préfixe paramétrable, modèle personnalisable et historique re-téléchargeable.</p>
+                  </div>
+                  <div class="pd-feature">
+                    <h4>Préparations &amp; kits métier</h4>
+                    <p>Préparation de commande ligne par ligne avec indicateur d'avancement, et kits métier propres au projet, dépliables en un clic et duplicables d'un projet à l'autre.</p>
+                  </div>
+                  <div class="pd-feature">
+                    <h4>QR codes &amp; scan caméra</h4>
+                    <p>Chaque équipement porte un code interne, un code-barres et un QR code généré, lisibles à la caméra depuis un mobile pour ouvrir la fiche et enchaîner un mouvement.</p>
+                  </div>
+                  <div class="pd-feature">
+                    <h4>Tableau de bord &amp; audit</h4>
+                    <p>Widgets temps réel, évolution des mouvements sur 14 jours, répartition par catégorie, alertes de stock, et un journal d'audit couvrant chaque action de chaque utilisateur.</p>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Extrait de code -->
+              <section class="pd-section" data-reveal>
+                <header class="pd-section__head"><h3 class="pd-section__title">Un retrait de stock transactionnel</h3></header>
+                <p style="color:var(--muted);margin-bottom:1.2rem;max-width:62ch">
+                  Décrémenter le stock, écrire le mouvement et tracer l'action doivent
+                  réussir ou échouer ensemble : la transaction Prisma garantit qu'aucun
+                  stock ne peut diverger de son historique.
+                </p>
+                <div class="pd-code">
+                  <div class="pd-code__bar">
+                    <span class="d" style="background:#ff5f57"></span>
+                    <span class="d" style="background:#febc2e"></span>
+                    <span class="d" style="background:#28c840"></span>
+                    <span class="pd-code__name">stock.service.ts</span>
+                  </div>
+<pre><span class="code-comment">// Retrait de stock atomique : stock, mouvement et audit, ou rien.</span>
+<span class="code-keyword">async</span> <span class="code-method">withdraw</span>(dto: <span class="code-class">WithdrawDto</span>, ctx: <span class="code-class">AuthContext</span>) {
+  <span class="code-keyword">return</span> prisma.<span class="code-method">$transaction</span>(<span class="code-keyword">async</span> (tx) =&gt; {
+
+    <span class="code-comment">// 1. Le stock est porté par le couple (équipement, projet)</span>
+    <span class="code-keyword">const</span> stock = <span class="code-keyword">await</span> tx.equipmentStock.<span class="code-method">findUniqueOrThrow</span>({
+      where: { equipmentId_projectId: { equipmentId: dto.equipmentId, projectId: ctx.projectId } },
+    });
+
+    <span class="code-keyword">if</span> (stock.quantity &lt; dto.quantity) {
+      <span class="code-keyword">throw new</span> <span class="code-class">AppError</span>(<span class="code-string">'Stock insuffisant'</span>, <span class="code-string">409</span>);
+    }
+
+    <span class="code-comment">// 2. Décrément puis historisation du mouvement</span>
+    <span class="code-keyword">await</span> tx.equipmentStock.<span class="code-method">update</span>({
+      where: { id: stock.id },
+      data: { quantity: { decrement: dto.quantity } },
+    });
+
+    <span class="code-keyword">const</span> movement = <span class="code-keyword">await</span> tx.movement.<span class="code-method">create</span>({
+      data: { type: <span class="code-string">'WITHDRAWAL'</span>, quantity: dto.quantity, reason: dto.reason,
+              equipmentId: dto.equipmentId, projectId: ctx.projectId, userId: ctx.userId },
+    });
+
+    <span class="code-comment">// 3. Journal d'audit : qui, quoi, quand, depuis où</span>
+    <span class="code-keyword">await</span> auditRepository.<span class="code-method">log</span>(tx, { action: <span class="code-string">'WITHDRAWAL'</span>, ctx, target: movement.id });
+
+    <span class="code-keyword">return</span> movement;
+  });
+}</pre>
+                </div>
+              </section>
+
+              <!-- Défis -->
+              <section class="pd-section" data-reveal>
+                <header class="pd-section__head"><h3 class="pd-section__title">Défis techniques relevés</h3></header>
+                <div class="pd-challenges">
+                  <div class="pd-challenge">
+                    <div>
+                      <h4>Un catalogue global, des stocks cloisonnés</h4>
+                      <p>Modéliser une référence unique partagée par plusieurs projets tout en gardant des quantités, seuils, kits et historiques indépendants : une table <code>EquipmentStock</code> pivot, et un périmètre projet propagé du sélecteur global jusqu'aux requêtes SQL.</p>
+                    </div>
+                  </div>
+                  <div class="pd-challenge">
+                    <div>
+                      <h4>Intégrité des mouvements de stock</h4>
+                      <p>Chaque retrait ou retour touche trois tables. Les transactions Prisma garantissent l'atomicité, et les contrôles métier (stock disponible, motif obligatoire, statut de l'équipement) sont centralisés dans la couche service, jamais dupliqués dans les contrôleurs.</p>
+                    </div>
+                  </div>
+                  <div class="pd-challenge">
+                    <div>
+                      <h4>Génération de documents au modèle de l'entreprise</h4>
+                      <p>Produire un Bon de Livraison Excel qui reste strictement conforme au gabarit interne (feuille de paramètres, références nommées, logo conservé), tout en injectant un tableau d'articles de taille variable et une numérotation séquentielle partagée entre BL et BR.</p>
+                    </div>
+                  </div>
+                  <div class="pd-challenge">
+                    <div>
+                      <h4>Authentification déléguée, prête pour le SSO</h4>
+                      <p>Reproduire le flux OIDC complet avec un Logto auto-hébergé en développement, tout en gardant la possibilité de pointer vers le SSO d'entreprise en production sans changer une ligne de code : seulement des variables d'environnement.</p>
+                    </div>
+                  </div>
+                  <div class="pd-challenge">
+                    <div>
+                      <h4>Une interface qui tient sur le terrain</h4>
+                      <p>PWA installable, mode sombre/clair, squelettes de chargement, recherche instantanée, tri multi-colonnes et pagination serveur : l'application doit rester utilisable en magasin, sur mobile, une main occupée par le matériel.</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- MiniTrack, côté technique -->
+              <section class="pd-section" data-reveal>
+                <header class="pd-section__head"><h3 class="pd-section__title">Et MiniTrack, comment est-ce fait ?</h3></header>
+                <p style="color:var(--muted);max-width:64ch;margin-bottom:1.4rem">
+                  La démo ci-dessus n'est ni une vidéo, ni une iframe, ni un build React
+                  embarqué : c'est une application écrite en JavaScript vanilla,
+                  sans dépendance, sans réseau et sans stockage. Le jeu de données est
+                  scripté en dur et l'historique de mouvements est généré par un
+                  générateur pseudo-aléatoire déterministe, pour que les
+                  graphiques soient crédibles et identiques à chaque visite.
+                </p>
+                <div class="pd-stack">
+                  <div>
+                    <h4>Ce qui est reproduit fidèlement</h4>
+                    <div class="pd-layer"><i class="bi bi-check2"></i><span>Sélecteur de projet global &amp; stocks cloisonnés</span></div>
+                    <div class="pd-layer"><i class="bi bi-check2"></i><span>Recherche, filtres, tri, pagination, favoris</span></div>
+                    <div class="pd-layer"><i class="bi bi-check2"></i><span>Panier, préparations, kits, RMA, audit</span></div>
+                    <div class="pd-layer"><i class="bi bi-check2"></i><span>Thème sombre / clair et exports CSV réels</span></div>
+                  </div>
+                  <div>
+                    <h4>Ce qui a été allégé</h4>
+                    <div class="pd-layer"><i class="bi bi-dash-lg"></i><span>Génération des bons de livraison / retrait</span></div>
+                    <div class="pd-layer"><i class="bi bi-dash-lg"></i><span>Authentification réelle (Logto / SSO)</span></div>
+                    <div class="pd-layer"><i class="bi bi-dash-lg"></i><span>Persistance : tout est en mémoire</span></div>
+                    <div class="pd-layer"><i class="bi bi-dash-lg"></i><span>Lecture de codes-barres à la caméra (simulée)</span></div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Techs -->
+              <section class="pd-section" data-reveal>
+                <header class="pd-section__head"><h3 class="pd-section__title">Outils &amp; technologies</h3></header>
+                <div class="pd-techs">
+                  <span class="pd-tech">React 19</span><span class="pd-tech">TypeScript</span>
+                  <span class="pd-tech">Vite</span><span class="pd-tech">TanStack Query</span>
+                  <span class="pd-tech">TailwindCSS</span><span class="pd-tech">Shadcn/UI</span>
+                  <span class="pd-tech">Framer Motion</span><span class="pd-tech">Recharts</span>
+                  <span class="pd-tech">Node.js</span><span class="pd-tech">Express</span>
+                  <span class="pd-tech">Prisma ORM</span><span class="pd-tech">PostgreSQL</span>
+                  <span class="pd-tech">Zod</span><span class="pd-tech">Logto (OIDC)</span>
+                  <span class="pd-tech">Docker Compose</span><span class="pd-tech">Caddy</span>
+                  <span class="pd-tech">PWA</span><span class="pd-tech">Vitest</span>
+                </div>
+              </section>
+            </div>
+
+            <!-- Colonne latérale -->
+            <aside class="pd-aside">
+              <div class="pd-card" data-reveal>
+                <h3>Informations du projet</h3>
+                <div class="pd-info">
+                  <div><span class="pd-info__k">Contexte</span><span class="pd-info__v">Projet d'entreprise, alternance Assystem</span></div>
+                  <div><span class="pd-info__k">Rôle</span><span class="pd-info__v">Conception &amp; développement full-stack</span></div>
+                  <div><span class="pd-info__k">Architecture</span><span class="pd-info__v">Couches, Repository, Service, DTO</span></div>
+                  <div><span class="pd-info__k">Base de données</span><span class="pd-info__v">PostgreSQL + Prisma</span></div>
+                  <div><span class="pd-info__k">Authentification</span><span class="pd-info__v">Logto (OIDC), RBAC 3 rôles</span></div>
+                  <div><span class="pd-info__k">Déploiement</span><span class="pd-info__v">Docker Compose, une commande</span></div>
+                </div>
+              </div>
+
+              <div class="pd-card" data-reveal>
+                <h4>Bénéfices métier</h4>
+                <ul class="pd-benefits">
+                  <li><i class="bi bi-check-circle"></i><span>Fin des inventaires sous Excel</span></li>
+                  <li><i class="bi bi-check-circle"></i><span>Stock fiable, projet par projet</span></li>
+                  <li><i class="bi bi-check-circle"></i><span>Bons de livraison générés, plus ressaisis</span></li>
+                  <li><i class="bi bi-check-circle"></i><span>Alertes de réapprovisionnement automatiques</span></li>
+                  <li><i class="bi bi-check-circle"></i><span>Traçabilité intégrale des mouvements</span></li>
+                  <li><i class="bi bi-check-circle"></i><span>Préparations et kits standardisés</span></li>
+                </ul>
+              </div>
+
+              <div class="pd-card" data-reveal>
+                <h4>Essayer la démo</h4>
+                <p style="color:var(--muted);font-size:0.9rem;margin-bottom:1rem">
+                  MiniTrack tourne entièrement dans votre navigateur. Aucune inscription,
+                  aucune donnée envoyée.
+                </p>
+                <a href="#minitrack" class="btn btn--primary" style="width:100%;justify-content:center"><i class="bi bi-play-circle"></i> Ouvrir MiniTrack</a>
+              </div>
+
+              <a href="index.html#projects" class="btn btn--ghost" style="width:100%;justify-content:center">Tous les projets</a>
+            </aside>
+          </div>
+        </div>
+      </div>
+      <!-- ===================== PROJET SUIVANT ===================== -->
+      <section class="pd-next" data-theme="auto" aria-label="Projet suivant">
+        <div class="wrap">
+          <a class="pd-next__link" href="portfolio-details.html" data-transition data-cursor-text="Ouvrir">
+            <span class="pd-next__k">Projet suivant</span>
+            <span class="pd-next__title">Askills</span>
+            <span class="pd-next__type">Plateforme RH web, entreprise, Assystem</span>
+            <span class="pd-next__visual vt-askills" aria-hidden="true">
+              <img src="assets/img/portfolio/app-1-960.webp" srcset="assets/img/portfolio/app-1-480.webp 480w, assets/img/portfolio/app-1-960.webp 960w, assets/img/portfolio/app-1.webp 1920w" sizes="(min-width: 1024px) 50vw, 100vw" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
+            </span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="site-footer" id="footer" data-theme="auto">
+      <div class="wrap">
+        <div class="site-footer__top">
+          <h2 class="site-footer__big">Une alternance à me proposer ?</h2>
+          <div class="site-footer__cta">
+            <a href="index.html#contact" class="btn btn--primary" data-cursor>Me contacter</a>
+            <p class="site-footer__note"><span data-clock>Paris</span></p>
+          </div>
+        </div>
+
+        <div class="site-footer__links">
+          <div class="site-footer__col">
+            <h3>Navigation</h3>
+            <a href="index.html#about">À propos</a>
+            <a href="index.html#skills">Compétences</a>
+            <a href="index.html#parcours">Parcours</a>
+            <a href="index.html#projects">Projets</a>
+            <a href="index.html#contact">Contact</a>
+          </div>
+          <div class="site-footer__col">
+            <h3>Contact</h3>
+            <a href="mailto:dramealyba@gmail.com">dramealyba@gmail.com</a>
+            <a href="tel:+33782306535">+33 7 82 30 65 35</a>
+            <a href="assets/cv/cv-aly-ba-drame.pdf" target="_blank" rel="noopener">CV (PDF)<span class="sr-only">, 77 Ko, s’ouvre dans un nouvel onglet</span></a>
+            <p>Cormeilles-en-Parisis, France</p>
+            <a href="https://www.linkedin.com/in/aly-ba-drame-282735309/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>© <span id="year">2026</span> Aly-Ba Dramé. Tous droits réservés.</span>
+          <a href="#top" class="site-footer__top-link">Retour en haut</a>
+        </div>
+      </div>
+    </footer>
+
+    <a href="#top" class="scroll-top" id="scroll-top" aria-label="Remonter en haut"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+
+    <script defer src="assets/vendor/gsap-3.12.5/gsap.min.js"></script>
+    <script defer src="assets/vendor/gsap-3.12.5/ScrollTrigger.min.js"></script>
+    <script defer src="assets/vendor/lenis-1.0.42/lenis.min.js"></script>
+    <script type="module" src="assets/js/portfolio-details.js"></script>
+  </body>
+</html>

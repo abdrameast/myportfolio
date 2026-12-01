@@ -1,0 +1,189 @@
+/* =====================================================================
+   Aly-Ba Dramé · Jetons de la refonte (thèmes, typographie, grille, mouvement)
+   Base 16 px : 1rem = 16px. Ce fichier ne fixe JAMAIS html { font-size } :
+   minitrack.css dimensionne toute la démo en rem.
+
+   Toutes les feuilles du site lisent ces jetons (le design d'origine a été
+   retiré en phase 6). --line reste un alias de --border-subtle, lu par
+   minitrack.css pour la notice de la démo.
+   ===================================================================== */
+
+/* ------------------------------------------------------------------ */
+/*  Replis ajustés des polices web (anti-CLS)                          */
+/*  Le temps que Google Fonts livre Inter et Space Mono                */
+/*  (display=swap), le texte s'affiche dans une police locale mise aux  */
+/*  mêmes chasse et hauteurs : la permutation ne recompose plus les     */
+/*  blocs. Valeurs mesurées dans le navigateur (phase 9) : rapport des  */
+/*  largeurs de textes du site, ascendante et descendante de la police  */
+/*  web divisées par ce rapport. Graisse 400 seule : le gras reste      */
+/*  synthétisé, comme sans ces replis. Sans ces polices locales         */
+/*  (Android) : repli suivant de la pile, comme avant. Titres : TeX     */
+/*  Gyre Heros, clone d'Helvetica aux mêmes chasses qu'Arial, son repli */
+/*  (écart inférieur à 0,5 %) : la permutation ne déplace rien.         */
+/* ------------------------------------------------------------------ */
+@font-face {
+  font-family: "TeX Gyre Heros";
+  src: url("../vendor/tex-gyre-heros-2.004/texgyreheros-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+/* ------------------------------------------------------------------ */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 107.32%;
+  ascent-override: 90.38%;
+  descent-override: 22.36%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Space Mono Fallback";
+  src: local("Courier New"), local("CourierNewPSMT");
+  size-adjust: 102.03%;
+  ascent-override: 109.78%;
+  descent-override: 35.28%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* Espacements (Metalab : 16px / 8px / 140px) */
+  --gutter: 1rem;
+  --gutter-xs: 0.5rem;
+  --vertical-gutter: 7.5rem;
+
+  /* Formes et cibles (2.75rem = 44px = cible tactile minimale) */
+  --radius: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-pill: 100rem;
+  --btn-h-sm: 2rem;
+  --btn-h: 2.75rem;
+
+  /* Accent persimmon : signature personnelle */
+  --accent: #ff4a1c;
+  --accent-soft: rgba(255, 74, 28, 0.16);
+
+  /* Familles. Titres : TeX Gyre Heros Bold (clone libre d'Helvetica, licence GUST,
+     assets/vendor/tex-gyre-heros-2.004). Texte et étiquettes : Google Fonts. */
+  --font-display: "TeX Gyre Heros", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Space Mono", "Space Mono Fallback", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Échelle typographique */
+  --fs-display: clamp(2.75rem, 7vw, 5.5rem);          /* 44 → 88 px */
+  --lh-display: 1.04;
+  --ls-display: -0.035em;
+  --fvs-display: normal;
+  --fw-display: 700;
+  --fs-phrase: clamp(1.75rem, 4vw, 3.5rem);           /* 28 → 56 px */
+  --lh-phrase: 1.21;
+  --fs-body: 1rem;                                    /* jamais < 16 px sur mobile */
+  --lh-body: 1.5;
+  --ls-body: -0.01em;
+  --fs-label: 0.875rem;                               /* 14 px */
+  --fs-label-sm: 0.75rem;                             /* 12 px */
+  --fs-mono: 0.75rem;
+
+  /* Mouvement (miroir de assets/js/core/motion.js) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-snappy: cubic-bezier(0.75, 0, 0.15, 1);
+  --dur-micro: 0.2s;
+  --dur-row: 0.4s;
+  --dur-hover: 0.6s;
+  --dur-reveal: 0.8s;
+  --dur-image: 1.2s;
+  --dur-page: 1.5s;
+
+  /* Grille et barre de navigation */
+  --grid-columns: 4;
+  --nav-h: 4.5rem;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 1.5rem;                                 /* 24 px */
+    --vertical-gutter: 11.25rem;                      /* 180 px */
+    --btn-h-sm: 1.75rem;
+    --grid-columns: 12;
+  }
+}
+
+@media (max-width: 767.98px) {
+  :root { --vertical-gutter: 5.5rem; }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Thèmes : sombre par défaut, clair en option                        */
+/*  Une classe .dark / .light posée sur une section re-thème son       */
+/*  sous-arbre. MiniTrack garde ses propres jetons --mt-* : aucun nom  */
+/*  de ce fichier ne commence par --mt-.                               */
+/*  Avant tout script, le thème suit prefers-color-scheme (bloc        */
+/*  @media plus bas) : pas de flash pour qui n'a jamais choisi.        */
+/* ------------------------------------------------------------------ */
+.dark,
+:root:not(.light) {
+  --scheme: dark;
+  --ok: #3ddc84;
+  --ko: #ff7a59;
+  --bg: #000;
+  --bg-subtle: #171717;
+  --bg-invert: #fff;
+  --text-bold: #fff;
+  --text-regular: #cac5ca;
+  --text-subtle: #8d8a8f;                             /* AA sur noir pour du texte courant */
+  --text-invert: #000;
+  --border-bold: #fff;
+  --border-subtle: #313033;
+  --line: #313033;                                    /* alias lu par minitrack.css (.demo-notice) */
+  --button-bg: rgba(185, 185, 185, 0.2);
+  --glass-bg: rgba(185, 185, 185, 0.4);
+}
+
+.light {
+  --scheme: light;
+  --ok: #16794a;
+  --ko: #c2340f;
+  --bg: #ffffff;                                      /* blanc neutre (plus de fond crème) */
+  --bg-subtle: #f2f2f2;
+  --bg-invert: #15141a;
+  --text-bold: #15141a;
+  --text-regular: #2c2b33;
+  --text-subtle: #6c6a73;
+  --text-invert: #fff;
+  --border-bold: #15141a;
+  --border-subtle: rgba(21, 20, 26, 0.12);
+  --line: rgba(21, 20, 26, 0.12);
+  --button-bg: rgba(21, 20, 26, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.6);
+}
+
+/* Préférence système claire, sans choix mémorisé (aucune classe sur <html>). */
+@media (prefers-color-scheme: light) {
+  :root:not(.dark):not(.light) {
+    --scheme: light;
+    --ok: #16794a;
+    --ko: #c2340f;
+    --bg: #ffffff;
+    --bg-subtle: #f2f2f2;
+    --bg-invert: #15141a;
+    --text-bold: #15141a;
+    --text-regular: #2c2b33;
+    --text-subtle: #6c6a73;
+    --text-invert: #fff;
+    --border-bold: #15141a;
+    --border-subtle: rgba(21, 20, 26, 0.12);
+    --line: rgba(21, 20, 26, 0.12);
+    --button-bg: rgba(21, 20, 26, 0.08);
+    --glass-bg: rgba(255, 255, 255, 0.6);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Grille : 4 colonnes sur mobile, 12 à partir de 1024 px             */
+/* ------------------------------------------------------------------ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+}

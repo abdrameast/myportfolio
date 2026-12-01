@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Borne de commande : application WPF / C#, Aly-Ba Dramé</title>
+    <meta name="description" content="Borne de commande interactive pour restaurant développée en WPF / C# (.NET) : architecture en couches, back-office, thème dynamique et persistance hybride JSON + MySQL. Par Aly-Ba Dramé." />
+
+    <!-- Partage (Open Graph) et couleur de l'interface du navigateur -->
+    <meta name="keywords" content="borne de commande, C#, .NET, WPF, application desktop, client lourd, BTS SIO, Aly-Ba Dramé, développeur, alternance" />
+    <link rel="canonical" href="https://dramealyba-portfolio.vercel.app/portfolio-details-borne.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Aly-Ba Dramé" />
+    <meta property="og:url" content="https://dramealyba-portfolio.vercel.app/portfolio-details-borne.html" />
+    <meta property="og:title" content="Borne de commande : application WPF / C#, Aly-Ba Dramé" />
+    <meta property="og:description" content="Borne de commande interactive pour restaurant développée en WPF / C# (.NET) : architecture en couches, back-office, thème dynamique et persistance hybride JSON + MySQL. Par Aly-Ba Dramé." />
+    <meta property="og:image" content="https://dramealyba-portfolio.vercel.app/assets/img/og/og-borne.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Borne de commande, application desktop C# / WPF" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+
+    <!-- Favicons -->
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="assets/img/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+
+    <!-- Fonts -->
+    <link rel="preload" href="assets/vendor/tex-gyre-heros-2.004/texgyreheros-bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+    <!-- Icons + styles -->
+    <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/portfolio.css" />
+    <link rel="stylesheet" href="assets/css/portfolio-details.css" />
+    <link rel="stylesheet" href="assets/css/motion.css" />
+    <noscript><link rel="stylesheet" href="assets/css/nojs.css" /></noscript>
+  </head>
+
+  <body>
+    <!-- Lien d'évitement : premier arrêt du clavier, visible seulement au focus -->
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <!-- Curseur personnalisé (desktop à pointeur fin uniquement) -->
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="cursor cursor--ring" aria-hidden="true"></div>
+
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Navigation : barre en haut de page, pilule de verre au défilement -->
+    <header class="nav" id="nav">
+      <div class="nav__inner">
+        <span class="nav__glass" aria-hidden="true"></span>
+        <div class="nav__start">
+          <button class="nav__menu" id="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+            <span class="nav__menu-icon" aria-hidden="true"></span>
+            <span class="nav__menu-label" aria-hidden="true"><span>Menu</span><span>Fermer</span></span>
+          </button>
+          <a class="nav__back" href="index.html#projects" data-cursor>Projets</a>
+        </div>
+        <a href="index.html" class="brand" data-cursor>Aly-Ba Dramé</a>
+        <div class="nav__end">
+          <p class="nav__clock"><span class="sr-only">Disponible. Heure à Paris :</span> <span data-clock>Paris</span></p>
+          <button class="nav__icon nav__theme" type="button" aria-label="Thème sombre" aria-pressed="true"><i class="bi bi-circle-half" aria-hidden="true"></i></button>
+          <a class="nav__icon nav__contact" href="index.html#contact" aria-label="Me contacter"><i class="bi bi-envelope" aria-hidden="true"></i></a>
+          <a class="nav__cv" href="assets/cv/cv-aly-ba-drame.pdf" target="_blank" rel="noopener" data-cursor-text="Ouvrir"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> CV<span class="sr-only"> (PDF, 77 Ko, s’ouvre dans un nouvel onglet)</span></a>
+          <a class="nav__cta" href="index.html#contact" data-cursor>Me contacter</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Menu : panneau plein écran en thème inversé (bouton, Échap ou lien pour fermer) -->
+    <div class="menu dark" id="menu" data-lenis-prevent>
+      <div class="menu__inner">
+        <nav class="menu__col menu__col--links" aria-label="Menu principal">
+          <a class="menu__back" href="index.html#projects">Retour aux projets</a>
+          <ol class="menu__links">
+            <li><a href="index.html#hero">Accueil</a></li>
+            <li><a href="index.html#about">À propos</a></li>
+            <li><a href="index.html#skills">Compétences</a></li>
+            <li><a href="index.html#parcours">Parcours</a></li>
+            <li><a href="index.html#projects">Projets</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ol>
+          <p class="menu__label">Projets</p>
+          <ul class="menu__projects">
+            <li><a class="menu__pill" href="portfolio-details-systrack.html">SysTrack</a></li>
+            <li><a class="menu__pill" href="portfolio-details.html">Askills</a></li>
+            <li><a class="menu__pill" href="portfolio-details-erp.html">AutoManage ERP</a></li>
+            <li><a class="menu__pill" href="portfolio-details-borne.html" aria-current="page">Borne C#</a></li>
+            <li><a class="menu__pill" href="index.html#projects">Pylote</a></li>
+          </ul>
+        </nav>
+        <div class="menu__window" aria-hidden="true">
+          <div class="menu__visual"></div>
+          <p class="menu__caption">Développeur full-stack<br />Alternance, rentrée 2026</p>
+        </div>
+        <div class="menu__col menu__col--cards">
+          <a class="menu__card menu__card--demo" href="portfolio-details-systrack.html#minitrack" data-cursor-text="Tester">
+            <span class="menu__card-k">SysTrack</span>
+            <span class="menu__card-t">Essayer la démo</span>
+            <span class="menu__card-d">MiniTrack reproduit l'ERP dans le navigateur, sans serveur.</span>
+          </a>
+          <div class="menu__card menu__card--cv">
+            <span class="menu__card-k">CV, PDF, 77 Ko</span>
+            <span class="menu__card-t">Mon CV</span>
+            <span class="menu__cv-actions">
+              <a class="menu__cv-btn" href="assets/cv/cv-aly-ba-drame.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Voir<span class="sr-only"> le CV (PDF, 77 Ko, s’ouvre dans un nouvel onglet)</span></a>
+              <a class="menu__cv-btn" href="assets/cv/cv-aly-ba-drame.pdf" download="CV_Aly-Ba_Drame_2026_Developpeur_FullStack.pdf"><i class="bi bi-download" aria-hidden="true"></i> Télécharger<span class="sr-only"> le CV (PDF, 77 Ko)</span></a>
+            </span>
+          </div>
+          <a class="menu__card" href="https://www.linkedin.com/in/aly-ba-drame-282735309/" target="_blank" rel="noopener" data-cursor-text="Ouvrir">
+            <span class="menu__card-k">Réseau</span>
+            <span class="menu__card-t">LinkedIn</span>
+          </a>
+          <button class="menu__theme nav__theme" type="button" aria-label="Thème sombre" aria-pressed="true"><i class="bi bi-circle-half" aria-hidden="true"></i> Thème clair / sombre</button>
+          <div class="menu__foot">
+            <a href="mailto:dramealyba@gmail.com">dramealyba@gmail.com</a>
+            <a href="tel:+33782306535">+33 7 82 30 65 35</a>
+            <span>Paris, France</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main id="contenu" tabindex="-1">
+      <!-- Hero -->
+      <section class="pd-hero" data-theme="auto">
+        <div class="wrap">
+          <nav class="pd-breadcrumb" aria-label="Fil d'Ariane">
+            <a href="index.html">Accueil</a><span class="sep" aria-hidden="true">/</span>
+            <a href="index.html#projects">Projets</a><span class="sep" aria-hidden="true">/</span>
+            <span class="current">Borne de Commande</span>
+          </nav>
+          <h1 class="pd-hero__title" data-split>Borne de commande</h1>
+          <p class="pd-hero__lead">
+            Application de bureau WPF simulant une borne de commande interactive pour
+            restaurant : gestion du menu, du panier client et d'un back-office
+            d'administration complet.
+          </p>
+          <dl class="pd-meta">
+            <div><dt>Type</dt><dd>Application desktop</dd></div>
+            <div><dt>Contexte</dt><dd>École, projet personnel</dd></div>
+            <div><dt>Stack</dt><dd>C# / .NET, WPF, XAML, MySQL / JSON, BCrypt</dd></div>
+          </dl>
+          <div class="pd-hero__actions">
+            <span class="pd-status">Projet personnel</span>
+          </div>
+        </div>
+        <div class="wrap">
+          <figure class="pd-cover vt-borne" data-mask="angled">
+            <div class="mask__inner">
+              <img src="assets/img/portfolio/borne-1-960.webp" srcset="assets/img/portfolio/borne-1-480.webp 480w, assets/img/portfolio/borne-1-960.webp 960w, assets/img/portfolio/borne-1.webp 1356w" sizes="(min-width: 1440px) 1392px, 100vw" alt="Écran d'accueil de la borne de commande" fetchpriority="high" width="1356" height="950" decoding="async" />
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <div class="pd-main" data-theme="auto">
+        <div class="container">
+          <div class="pd-layout">
+            <!-- Main column -->
+            <div class="pd-content">
+              <!-- Overview -->
+              <section class="pd-section" data-reveal>
+                <div class="pd-overview">
+                  <h2>Une borne de commande de A à Z en C#</h2>
+                  <p class="pd-lead">
+                    Application desktop développée en WPF (.NET / C#) simulant une
+                    borne de commande interactive pour restaurant, du choix du menu
+                    jusqu'à la validation du panier, avec un back-office
+                    d'administration complet.
+                  </p>
+                  <p>
+                    Ce projet suit une architecture en couches
+                    rigoureuse (Modèles, Services, Vues) et couvre l'intégralité du
+                    cycle d'une commande côté client comme la gestion opérationnelle
+                    côté employé/admin. La persistance est hybride : les plats et la
+                    configuration sont stockés en JSON local, tandis
+                    que l'authentification et l'historique des connexions reposent sur
+                    une base MySQL / MariaDB avec hachage BCrypt. La
+                    couleur d'accentuation de l'interface est configurable à chaud
+                    depuis le panneau admin, grâce à une ressource WPF dynamique
+                    (<code>AccentBrush</code>).
+                  </p>
+                </div>
+              </section>
+
+              <!-- Gallery -->
+              <div class="pd-gallery-wrap" data-gallery data-reveal>
+                <div class="pd-window">
+                  <div class="pd-window__bar">
+                    <div class="pd-window__dots"><span></span><span></span><span></span></div>
+                    <span class="pd-window__title">borne, accueil client</span>
+                  </div>
+                  <div class="pd-window__body">
+                    <img src="assets/img/portfolio/borne-1-960.webp" srcset="assets/img/portfolio/borne-1-480.webp 480w, assets/img/portfolio/borne-1-960.webp 960w, assets/img/portfolio/borne-1.webp 1356w" sizes="(min-width: 1024px) 66vw, 100vw" class="active" alt="Écran d'accueil : choix du type de commande" width="1356" height="950" loading="lazy" decoding="async" />
+                    <img src="assets/img/portfolio/borne-2-960.webp" srcset="assets/img/portfolio/borne-2-480.webp 480w, assets/img/portfolio/borne-2-960.webp 960w, assets/img/portfolio/borne-2.webp 1352w" sizes="(min-width: 1024px) 66vw, 100vw" alt="Interface de commande : catalogue et panier" width="1352" height="950" loading="lazy" decoding="async" />
+                    <img src="assets/img/portfolio/borne-3-960.webp" srcset="assets/img/portfolio/borne-3-480.webp 480w, assets/img/portfolio/borne-3-960.webp 960w, assets/img/portfolio/borne-3.webp 1180w" sizes="(min-width: 1024px) 66vw, 100vw" alt="Interface d'administration : gestion des plats" width="1180" height="801" loading="lazy" decoding="async" />
+                    <img src="assets/img/portfolio/borne-4-960.webp" srcset="assets/img/portfolio/borne-4-480.webp 480w, assets/img/portfolio/borne-4-960.webp 960w, assets/img/portfolio/borne-4.webp 1180w" sizes="(min-width: 1024px) 66vw, 100vw" alt="Panneau de configuration : couleur et paramètres" width="1180" height="801" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+                <div class="pd-thumbs">
+                  <button type="button" class="pd-thumb active" data-title="borne, accueil client" aria-label="Capture « borne, accueil client »"><img src="assets/img/portfolio/borne-1-480.webp" alt="" width="480" height="336" loading="lazy" decoding="async" /></button>
+                  <button type="button" class="pd-thumb" data-title="borne, commande" aria-label="Capture « borne, commande »"><img src="assets/img/portfolio/borne-2-480.webp" alt="" width="480" height="337" loading="lazy" decoding="async" /></button>
+                  <button type="button" class="pd-thumb" data-title="borne, administration" aria-label="Capture « borne, administration »"><img src="assets/img/portfolio/borne-3-480.webp" alt="" width="480" height="326" loading="lazy" decoding="async" /></button>
+                  <button type="button" class="pd-thumb" data-title="borne, configuration" aria-label="Capture « borne, configuration »"><img src="assets/img/portfolio/borne-4-480.webp" alt="" width="480" height="326" loading="lazy" decoding="async" /></button>
+                </div>
+              </div>
+
+
+              <!-- Metrics -->
+              <section class="pd-section" data-reveal>
+              </section>
+
+              <!-- Architecture -->
+              <section class="pd-section" data-reveal>
+                <header class="pd-section__head"><h3 class="pd-section__title">Architecture en couches illustrée</h3></header>
+                <div class="pd-arch">
+                  <p class="pd-arch__title">Flux utilisateur : de l’écran client au back-office, en passant par la validation</p>
+                  <div class="pd-flow">
+                    <div class="pd-node">
+                      <span class="pd-node__icon"><i class="bi bi-person-circle"></i></span>
+                      <div class="pd-node__label">Client</div>
+                      <div class="pd-node__sub">TypeCommandeView</div>
+                    </div>
+                    <div class="pd-arrow"><div class="pd-arrow__line"></div><div class="pd-arrow__label">Événement</div></div>
+                    <div class="pd-node">
+                      <span class="pd-node__icon"><i class="bi bi-cart3"></i></span>
+                      <div class="pd-node__label">Commande</div>
+                      <div class="pd-node__sub">CommandeView</div>
+                    </div>
+                    <div class="pd-arrow"><div class="pd-arrow__line"></div><div class="pd-arrow__label">PlatService</div></div>
+                    <div class="pd-node">
+                      <span class="pd-node__icon"><i class="bi bi-gear"></i></span>
+                      <div class="pd-node__label">Back-office</div>
+                      <div class="pd-node__sub">AdminWindow</div>
+                    </div>
+                  </div>
+                  <div class="pd-layers">
+                    <div class="pd-layer"><i class="bi bi-box"></i><div><div class="pd-layer__t">Modèles</div><div class="pd-layer__s">Plat, LigneCommande, Commande</div></div></div>
+                    <div class="pd-layer"><i class="bi bi-cpu"></i><div><div class="pd-layer__t">Services</div><div class="pd-layer__s">BorneConfig, PlatService, AuthService</div></div></div>
+                    <div class="pd-layer"><i class="bi bi-layout-text-window"></i><div><div class="pd-layer__t">Vues (WPF)</div><div class="pd-layer__s">MainWindow, CommandeView, AdminWindow</div></div></div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Stack -->
+              <section class="pd-section" data-reveal>
+                <header class="pd-section__head"><h3 class="pd-section__title">Stack technique</h3></header>
+                <div class="pd-stack">
+                  <div>
+                    <h4>Interface : couche présentation</h4>
+                    <div class="pd-layer"><i class="bi bi-window"></i><span>WPF : fenêtres, vues, contrôles XAML</span></div>
+                    <div class="pd-layer"><i class="bi bi-palette"></i><span>AccentBrush : couleur dynamique configurable</span></div>
+                    <div class="pd-layer"><i class="bi bi-grid"></i><span>DataGrid : affichage plats & historique</span></div>
+                  </div>
+                  <div>
+                    <h4>Données : couche persistance</h4>
+                    <div class="pd-layer"><i class="bi bi-filetype-json"></i><span>JSON local : plats & configuration (AppData)</span></div>
+                    <div class="pd-layer"><i class="bi bi-database"></i><span>MySQL / MariaDB : auth & historique</span></div>
+                    <div class="pd-layer"><i class="bi bi-shield-lock"></i><span>BCrypt : hachage sécurisé des mots de passe</span></div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Features -->
+              <section class="pd-section" data-reveal>
+                <header class="pd-section__head"><h3 class="pd-section__title">Fonctionnalités principales</h3></header>
+                <div class="pd-features">
+                  <div class="pd-feature">
+                    <h4>Borne client interactive</h4>
+                    <p>Écran d'accueil avec choix du mode (« Sur place » / « À emporter »), catalogue filtrable par catégorie et recherche, panier en temps réel avec ajout, incrément, décrément et suppression.</p>
+                  </div>
+                  <div class="pd-feature">
+                    <h4>Administration multi-onglets</h4>
+                    <p>Back-office à 4 onglets : gestion des plats (CRUD DataGrid), configuration de la borne, paramètres MySQL avec test asynchrone, et historique des 500 dernières connexions.</p>
+                  </div>
+                  <div class="pd-feature">
+                    <h4>Thème dynamique en direct</h4>
+                    <p>La couleur d'accentuation est une ressource WPF dynamique (<code>AccentBrush</code>) modifiable à la volée depuis l'admin (swatches ou hexadécimal), avec aperçu instantané sans redémarrage.</p>
+                  </div>
+                  <div class="pd-feature">
+                    <h4>Authentification & sessions</h4>
+                    <p>Connexion admin sécurisée via BCrypt contre une base MySQL. Gestion de session statique avec rôles « admin » et « employé », accès à l'AdminWindow restreint aux administrateurs.</p>
+                  </div>
+                  <div class="pd-feature">
+                    <h4>Persistance hybride</h4>
+                    <p>Plats et configuration stockés localement en JSON (AppData) via des singletons chargés au démarrage. Les données métier évoluent indépendamment de la connexion à la base.</p>
+                  </div>
+                  <div class="pd-feature">
+                    <h4>Architecture en couches</h4>
+                    <p>Séparation nette Modèles / Services / Vues pour un code lisible, testable et évolutif, fidèle aux bonnes pratiques de l'ingénierie logicielle.</p>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Challenges -->
+              <section class="pd-section" data-reveal>
+                <header class="pd-section__head"><h3 class="pd-section__title">Défis techniques relevés</h3></header>
+                <div class="pd-challenges">
+                  <div class="pd-challenge">
+                    <div>
+                      <h4>Mise à jour du panier sans INotifyPropertyChanged</h4>
+                      <p><code>LigneCommande</code> n'implémentant pas <code>INotifyPropertyChanged</code>, chaque modification de quantité nécessite un reset manuel de l'<code>ItemsSource</code> du DataGrid pour forcer le rafraîchissement : contournement documenté et maîtrisé.</p>
+                    </div>
+                  </div>
+                  <div class="pd-challenge">
+                    <div>
+                      <h4>Ressource WPF dynamique pour le thème</h4>
+                      <p>La couleur d'accentuation est injectée comme ressource dynamique globale (<code>Application.Current.Resources["AccentBrush"]</code>), permettant de repeindre l'interface à chaud sans rechargement de la fenêtre principale.</p>
+                    </div>
+                  </div>
+                  <div class="pd-challenge">
+                    <div>
+                      <h4>Cohérence des données admin / client</h4>
+                      <p>Le <code>PlatService</code> étant un singleton chargé une fois, <code>CommandeView</code> le recharge à chaque nouvelle commande pour refléter immédiatement toute modification de l'onglet Plats, sans redémarrage.</p>
+                    </div>
+                  </div>
+                  <div class="pd-challenge">
+                    <div>
+                      <h4>Test de connexion MySQL asynchrone</h4>
+                      <p>La méthode statique <code>AuthService.TestConnectionAsync</code> valide les paramètres de connexion directement depuis l'admin : retour visuel immédiat, sans bloquer le thread UI grâce à <code>async/await</code>.</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Tech badges -->
+              <section class="pd-section" data-reveal>
+                <header class="pd-section__head"><h3 class="pd-section__title">Outils & technologies</h3></header>
+                <div class="pd-techs">
+                  <span class="pd-tech">C# / .NET</span><span class="pd-tech">WPF</span>
+                  <span class="pd-tech">XAML</span><span class="pd-tech">Architecture en couches</span>
+                  <span class="pd-tech">Singleton</span><span class="pd-tech">JSON (System.Text.Json)</span>
+                  <span class="pd-tech">MySQL / MariaDB</span><span class="pd-tech">BCrypt</span>
+                  <span class="pd-tech">async / await</span><span class="pd-tech">AccentBrush dynamique</span>
+                </div>
+              </section>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="pd-aside">
+              <div class="pd-card" data-reveal>
+                <h3>Informations du projet</h3>
+                <div class="pd-info">
+                  <div><span class="pd-info__k">Contexte</span><span class="pd-info__v">Projet personnel</span></div>
+                  <div><span class="pd-info__k">Rôle</span><span class="pd-info__v">Développeur desktop C# / WPF</span></div>
+                  <div><span class="pd-info__k">Architecture</span><span class="pd-info__v">Modèles, Services, Vues</span></div>
+                  <div><span class="pd-info__k">Base de données</span><span class="pd-info__v">MySQL / MariaDB + JSON local</span></div>
+                  <div><span class="pd-info__k">Statut</span><span class="pd-info__v">Fonctionnel (démo)</span></div>
+                  <div><span class="pd-info__k">Plateforme</span><span class="pd-info__v">Windows Desktop (.NET)</span></div>
+                </div>
+              </div>
+
+              <div class="pd-card" data-reveal>
+                <h4>Points clés</h4>
+                <ul class="pd-benefits">
+                  <li><i class="bi bi-check-circle"></i><span>Interface client intuitive façon fast-food</span></li>
+                  <li><i class="bi bi-check-circle"></i><span>Back-office admin complet & sécurisé</span></li>
+                  <li><i class="bi bi-check-circle"></i><span>Thème dynamique sans redémarrage</span></li>
+                  <li><i class="bi bi-check-circle"></i><span>Persistance hybride JSON + MySQL</span></li>
+                  <li><i class="bi bi-check-circle"></i><span>Architecture en couches propre</span></li>
+                </ul>
+              </div>
+
+              <a href="index.html#projects" class="btn btn--primary" style="width:100%;justify-content:center">Tous les projets</a>
+            </aside>
+          </div>
+        </div>
+      </div>
+      <!-- ===================== PROJET SUIVANT ===================== -->
+      <section class="pd-next" data-theme="auto" aria-label="Projet suivant">
+        <div class="wrap">
+          <a class="pd-next__link" href="portfolio-details-systrack.html" data-transition data-cursor-text="Ouvrir">
+            <span class="pd-next__k">Projet suivant</span>
+            <span class="pd-next__title">SysTrack</span>
+            <span class="pd-next__type">ERP web métier, entreprise, Assystem, 2024 – 2026</span>
+            <span class="pd-next__visual vt-systrack" aria-hidden="true">
+              <img class="pd-next__banner" src="assets/img/portfolio/systrack-banner-960.webp" srcset="assets/img/portfolio/systrack-banner-480.webp 480w, assets/img/portfolio/systrack-banner-960.webp 960w, assets/img/portfolio/systrack-banner.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw" alt="" width="1600" height="875" loading="lazy" decoding="async" />
+            </span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="site-footer" id="footer" data-theme="auto">
+      <div class="wrap">
+        <div class="site-footer__top">
+          <h2 class="site-footer__big">Une alternance à me proposer ?</h2>
+          <div class="site-footer__cta">
+            <a href="index.html#contact" class="btn btn--primary" data-cursor>Me contacter</a>
+            <p class="site-footer__note"><span data-clock>Paris</span></p>
+          </div>
+        </div>
+
+        <div class="site-footer__links">
+          <div class="site-footer__col">
+            <h3>Navigation</h3>
+            <a href="index.html#about">À propos</a>
+            <a href="index.html#skills">Compétences</a>
+            <a href="index.html#parcours">Parcours</a>
+            <a href="index.html#projects">Projets</a>
+            <a href="index.html#contact">Contact</a>
+          </div>
+          <div class="site-footer__col">
+            <h3>Contact</h3>
+            <a href="mailto:dramealyba@gmail.com">dramealyba@gmail.com</a>
+            <a href="tel:+33782306535">+33 7 82 30 65 35</a>
+            <a href="assets/cv/cv-aly-ba-drame.pdf" target="_blank" rel="noopener">CV (PDF)<span class="sr-only">, 77 Ko, s’ouvre dans un nouvel onglet</span></a>
+            <p>Cormeilles-en-Parisis, France</p>
+            <a href="https://www.linkedin.com/in/aly-ba-drame-282735309/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>© <span id="year">2026</span> Aly-Ba Dramé. Tous droits réservés.</span>
+          <a href="#top" class="site-footer__top-link">Retour en haut</a>
+        </div>
+      </div>
+    </footer>
+
+    <a href="#top" class="scroll-top" id="scroll-top" aria-label="Remonter en haut"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+
+    <script defer src="assets/vendor/gsap-3.12.5/gsap.min.js"></script>
+    <script defer src="assets/vendor/gsap-3.12.5/ScrollTrigger.min.js"></script>
+    <script defer src="assets/vendor/lenis-1.0.42/lenis.min.js"></script>
+    <script type="module" src="assets/js/portfolio-details.js"></script>
+  </body>
+</html>

@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Aly-Ba Dramé, développeur et ingénieur logiciel</title>
+    <meta
+      name="description"
+      content="Portfolio d'Aly-Ba Dramé, développeur full-stack et ingénieur logiciel. BTS SIO obtenu, 2 ans d'alternance chez Assystem, Bachelor Informatique + Licence CNAM à l'ESIEE-IT. En recherche active d'une nouvelle alternance."
+    />
+    <meta name="keywords" content="Aly-Ba Dramé, développeur, ingénieur logiciel, full-stack, React, TypeScript, PHP, C#, Python, BTS SIO, Bachelor Informatique, Licence CNAM, ESIEE-IT, Assystem, SysTrack, alternance, recherche alternance, Paris" />
+    <meta name="author" content="Aly-Ba Dramé" />
+
+    <!-- Partage (Open Graph) et couleur de l'interface du navigateur -->
+    <link rel="canonical" href="https://dramealyba-portfolio.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Aly-Ba Dramé" />
+    <meta property="og:url" content="https://dramealyba-portfolio.vercel.app/" />
+    <meta property="og:title" content="Aly-Ba Dramé, développeur et ingénieur logiciel" />
+    <meta property="og:description" content="Développeur full-stack et ingénieur logiciel, en recherche active d'une alternance. Découvrez mes projets et mon parcours." />
+    <meta property="og:image" content="https://dramealyba-portfolio.vercel.app/assets/img/og/og-accueil.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Aly-Ba Dramé, développeur full-stack : portfolio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+
+    <!-- Favicons -->
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="assets/img/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+
+    <!-- Fonts -->
+    <link rel="preload" href="assets/vendor/tex-gyre-heros-2.004/texgyreheros-bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icons (local) -->
+    <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/portfolio.css" />
+    <link rel="stylesheet" href="assets/css/motion.css" />
+    <noscript><link rel="stylesheet" href="assets/css/nojs.css" /></noscript>
+    <!-- Intro : décision prise avant le premier rendu (seul script non différé, voir le fichier) -->
+    <script src="assets/js/core/intro-gate.js"></script>
+  </head>
+
+  <body>
+    <!-- Lien d'évitement : premier arrêt du clavier, visible seulement au focus -->
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <!-- Intro du premier chargement (desktop, une fois par session) : décor seul,
+         masqué sans JS et en mouvement réduit, passable au clic ou au clavier.
+         Les fragments sont écrits ici ; core/nav.js met l'heure à jour. -->
+    <div class="intro" aria-hidden="true">
+      <div class="intro__window"></div>
+      <p class="intro__frag intro__frag--1">Développeur full-stack</p>
+      <p class="intro__frag intro__frag--2">Paris</p>
+      <p class="intro__frag intro__frag--3">Alternance 2026</p>
+      <p class="intro__frag intro__frag--4"><span data-clock>Heure de Paris</span></p>
+    </div>
+
+    <!-- Curseur personnalisé (desktop à pointeur fin uniquement) -->
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="cursor cursor--ring" aria-hidden="true"></div>
+
+    <!-- Scroll progress -->
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Navigation : barre en haut de page, pilule de verre au défilement -->
+    <header class="nav" id="nav">
+      <div class="nav__inner">
+        <span class="nav__glass" aria-hidden="true"></span>
+        <div class="nav__start">
+          <button class="nav__menu" id="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+            <span class="nav__menu-icon" aria-hidden="true"></span>
+            <span class="nav__menu-label" aria-hidden="true"><span>Menu</span><span>Fermer</span></span>
+          </button>
+        </div>
+        <a href="#hero" class="brand" data-cursor>Aly-Ba Dramé</a>
+        <div class="nav__end">
+          <p class="nav__clock"><span class="sr-only">Disponible. Heure à Paris :</span> <span data-clock>Paris</span></p>
+          <button class="nav__icon nav__theme" type="button" aria-label="Thème sombre" aria-pressed="true"><i class="bi bi-circle-half" aria-hidden="true"></i></button>
+          <a class="nav__icon nav__contact" href="#contact" aria-label="Me contacter"><i class="bi bi-envelope" aria-hidden="true"></i></a>
+          <a class="nav__cv" href="assets/cv/cv-aly-ba-drame.pdf" target="_blank" rel="noopener" data-cursor-text="Ouvrir"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> CV<span class="sr-only"> (PDF, 77 Ko, s’ouvre dans un nouvel onglet)</span></a>
+          <a class="nav__cta" href="#contact" data-cursor>Me contacter</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Menu : panneau plein écran en thème inversé (bouton, Échap ou lien pour fermer) -->
+    <div class="menu dark" id="menu" data-lenis-prevent>
+      <div class="menu__inner">
+        <nav class="menu__col menu__col--links" aria-label="Menu principal">
+          <ol class="menu__links">
+            <li><a href="#hero">Accueil</a></li>
+            <li><a href="#about">À propos</a></li>
+            <li><a href="#skills">Compétences</a></li>
+            <li><a href="#parcours">Parcours</a></li>
+            <li><a href="#projects">Projets</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ol>
+          <p class="menu__label">Projets</p>
+          <ul class="menu__projects">
+            <li><a class="menu__pill" href="portfolio-details-systrack.html">SysTrack</a></li>
+            <li><a class="menu__pill" href="portfolio-details.html">Askills</a></li>
+            <li><a class="menu__pill" href="portfolio-details-erp.html">AutoManage ERP</a></li>
+            <li><a class="menu__pill" href="portfolio-details-borne.html">Borne C#</a></li>
+            <li><a class="menu__pill" href="#projects">Pylote</a></li>
+          </ul>
+        </nav>
+        <div class="menu__window" aria-hidden="true">
+          <div class="menu__visual"></div>
+          <p class="menu__caption">Développeur full-stack<br />Alternance, rentrée 2026</p>
+        </div>
+        <div class="menu__col menu__col--cards">
+          <a class="menu__card menu__card--demo" href="portfolio-details-systrack.html#minitrack" data-cursor-text="Tester">
+            <span class="menu__card-k">SysTrack</span>
+            <span class="menu__card-t">Essayer la démo</span>
+            <span class="menu__card-d">MiniTrack reproduit l'ERP dans le navigateur, sans serveur.</span>
+          </a>
+          <div class="menu__card menu__card--cv">
+            <span class="menu__card-k">CV, PDF, 77 Ko</span>
+            <span class="menu__card-t">Mon CV</span>
+            <span class="menu__cv-actions">
+              <a class="menu__cv-btn" href="assets/cv/cv-aly-ba-drame.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Voir<span class="sr-only"> le CV (PDF, 77 Ko, s’ouvre dans un nouvel onglet)</span></a>
+              <a class="menu__cv-btn" href="assets/cv/cv-aly-ba-drame.pdf" download="CV_Aly-Ba_Drame_2026_Developpeur_FullStack.pdf"><i class="bi bi-download" aria-hidden="true"></i> Télécharger<span class="sr-only"> le CV (PDF, 77 Ko)</span></a>
+            </span>
+          </div>
+          <a class="menu__card" href="https://www.linkedin.com/in/aly-ba-drame-282735309/" target="_blank" rel="noopener" data-cursor-text="Ouvrir">
+            <span class="menu__card-k">Réseau</span>
+            <span class="menu__card-t">LinkedIn</span>
+          </a>
+          <button class="menu__theme nav__theme" type="button" aria-label="Thème sombre" aria-pressed="true"><i class="bi bi-circle-half" aria-hidden="true"></i> Thème clair / sombre</button>
+          <div class="menu__foot">
+            <a href="mailto:dramealyba@gmail.com">dramealyba@gmail.com</a>
+            <a href="tel:+33782306535">+33 7 82 30 65 35</a>
+            <span>Paris, France</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main id="contenu" tabindex="-1">
+      <!-- ===================== HERO ===================== -->
+      <section class="hero" id="hero" data-theme="auto">
+        <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero__fallback" aria-hidden="true"></div>
+
+        <div class="hero__previews" aria-hidden="true">
+          <div class="preview preview--a preview--systrack" data-preview-panel="systrack">
+            <div class="preview__thumb"><img src="assets/img/portfolio/systrack-banner-960.webp" srcset="assets/img/portfolio/systrack-banner-480.webp 480w, assets/img/portfolio/systrack-banner-960.webp 960w, assets/img/portfolio/systrack-banner.webp 1600w" sizes="(min-width: 1024px) 34vw, 100vw" alt="" width="1600" height="875" loading="lazy" decoding="async" /></div>
+            <div class="preview__text">
+              <p class="preview__title">SysTrack</p>
+              <p class="preview__type">ERP web, entreprise</p>
+              <p class="preview__desc">Gestion de stock et de préparation de matériel par projet, de A à Z.</p>
+            </div>
+          </div>
+          <div class="preview preview--b preview--askills" data-preview-panel="askills">
+            <div class="preview__thumb"><img src="assets/img/portfolio/product-1-960.webp" srcset="assets/img/portfolio/product-1-480.webp 480w, assets/img/portfolio/product-1-960.webp 960w, assets/img/portfolio/product-1.webp 1887w" sizes="(min-width: 1024px) 34vw, 100vw" alt="" width="1887" height="906" loading="lazy" decoding="async" /></div>
+            <div class="preview__text">
+              <p class="preview__title">Askills</p>
+              <p class="preview__type">Plateforme RH, entreprise</p>
+              <p class="preview__desc">Compétences et collaborateurs centralisés pour Assystem, 3 niveaux d'accès.</p>
+            </div>
+          </div>
+          <div class="preview preview--c preview--erp" data-preview-panel="erp">
+            <div class="preview__thumb"><img src="assets/img/portfolio/erp-dashboard-960.webp" srcset="assets/img/portfolio/erp-dashboard-480.webp 480w, assets/img/portfolio/erp-dashboard-960.webp 960w, assets/img/portfolio/erp-dashboard.webp 1918w" sizes="(min-width: 1024px) 34vw, 100vw" alt="" width="1918" height="916" loading="lazy" decoding="async" /></div>
+            <div class="preview__text">
+              <p class="preview__title">AutoManage ERP</p>
+              <p class="preview__type">ERP web, école</p>
+              <p class="preview__desc">Location de véhicules en PHP 8 natif : MVC, DAO, requêtes préparées.</p>
+            </div>
+          </div>
+          <div class="preview preview--a preview--borne" data-preview-panel="borne">
+            <div class="preview__thumb"><img src="assets/img/portfolio/borne-1-960.webp" srcset="assets/img/portfolio/borne-1-480.webp 480w, assets/img/portfolio/borne-1-960.webp 960w, assets/img/portfolio/borne-1.webp 1356w" sizes="(min-width: 1024px) 34vw, 100vw" alt="" width="1356" height="950" loading="lazy" decoding="async" /></div>
+            <div class="preview__text">
+              <p class="preview__title">Borne de commande</p>
+              <p class="preview__type">App desktop, école</p>
+              <p class="preview__desc">Client lourd C# / WPF, back-office et persistance locale sécurisée.</p>
+            </div>
+          </div>
+          <div class="preview preview--b preview--pylote" data-preview-panel="pylote">
+            <div class="preview__thumb preview__thumb--icon"><i class="bi bi-camera"></i></div>
+            <div class="preview__text">
+              <p class="preview__title">Pylote Photomatique</p>
+              <p class="preview__type">Script Python, personnel</p>
+              <p class="preview__desc">Pilote autonome et configurable pour automatiser la capture photo.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__inner wrap">
+          <div class="hero__main">
+            <h1 class="hero__title" data-hero>
+              <span class="hero__line">Aly-Ba</span>
+              <span class="hero__line hero__line--indent">Dramé</span>
+            </h1>
+            <p class="hero__role" data-hero><span class="type-text" id="typed">Développeur full-stack</span><span class="caret" aria-hidden="true"></span></p>
+            <p class="hero__desc" data-hero>
+              Je conçois et développe des applications web et des logiciels métier,
+              de l'analyse du besoin jusqu'à la mise en production.
+            </p>
+            <p class="hero__avail" data-hero>En recherche active d'alternance, rentrée 2026</p>
+            <div class="hero__actions" data-hero>
+              <a href="#projects" class="btn btn--primary" data-cursor>Voir mes projets</a>
+              <a href="#contact" class="btn btn--ghost" data-cursor>Me contacter</a>
+            </div>
+            <p class="hero__cv" data-hero>
+              <a href="assets/cv/cv-aly-ba-drame.pdf" download="CV_Aly-Ba_Drame_2026_Developpeur_FullStack.pdf" data-cursor><i class="bi bi-download" aria-hidden="true"></i> Télécharger mon CV<span class="sr-only"> (PDF, 77 Ko)</span></a>
+              <span class="hero__cv-meta" aria-hidden="true">PDF, 77 Ko</span>
+            </p>
+          </div>
+
+          <nav class="hero__work" aria-label="Projets à la une" data-hero>
+            <p class="hero__work-label">Projets</p>
+            <ul class="hero__pills">
+              <li>
+                <a class="hero__pill" href="portfolio-details-systrack.html" data-preview="systrack" data-cursor-text="Voir"><span>SysTrack</span><span class="hero__pill-type">ERP web</span></a>
+                <a class="hero__demo" href="portfolio-details-systrack.html#minitrack">Tester la démo</a>
+              </li>
+              <li><a class="hero__pill" href="portfolio-details.html" data-preview="askills" data-cursor-text="Voir"><span>Askills</span><span class="hero__pill-type">Plateforme RH</span></a></li>
+              <li><a class="hero__pill" href="portfolio-details-erp.html" data-preview="erp" data-cursor-text="Voir"><span>AutoManage ERP</span><span class="hero__pill-type">ERP web</span></a></li>
+              <li><a class="hero__pill" href="portfolio-details-borne.html" data-preview="borne" data-cursor-text="Voir"><span>Borne C#</span><span class="hero__pill-type">App desktop</span></a></li>
+              <li><a class="hero__pill" href="#projects" data-preview="pylote"><span>Pylote</span><span class="hero__pill-type">Script Python</span></a></li>
+            </ul>
+          </nav>
+        </div>
+      </section>
+
+      <!-- ===================== MARQUEE ===================== -->
+      <div class="marquee" aria-hidden="true" data-theme="auto">
+        <div class="marquee__track">
+          <span class="marquee__item">React</span>
+          <span class="marquee__item">TypeScript</span>
+          <span class="marquee__item">Node.js</span>
+          <span class="marquee__item">PHP</span>
+          <span class="marquee__item">C# / .NET</span>
+          <span class="marquee__item">Python</span>
+          <span class="marquee__item">PostgreSQL</span>
+          <span class="marquee__item">Docker</span>
+          <!-- duplicate for seamless loop -->
+          <span class="marquee__item">React</span>
+          <span class="marquee__item">TypeScript</span>
+          <span class="marquee__item">Node.js</span>
+          <span class="marquee__item">PHP</span>
+          <span class="marquee__item">C# / .NET</span>
+          <span class="marquee__item">Python</span>
+          <span class="marquee__item">PostgreSQL</span>
+          <span class="marquee__item">Docker</span>
+        </div>
+      </div>
+
+      <!-- ===================== MANIFESTO ===================== -->
+      <section class="manifesto section" id="manifesto" data-theme="auto">
+        <div class="wrap">
+          <p class="manifesto__text" id="manifesto-text">
+            Je construis des logiciels qui tiennent en production, et que les
+            équipes ont envie d'utiliser.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================== ABOUT ===================== -->
+      <section class="section about" id="about" data-theme="auto">
+        <div class="wrap">
+          <h2 class="about__headline" data-reveal>
+            <span class="about__headline-text">Apprenti ingénieur logiciel</span>
+            <span class="about__portrait" data-mask="card"><span class="mask__inner"><img src="assets/img/profile-img-500.webp" srcset="assets/img/profile-img-500.webp 500w, assets/img/profile-img.webp 1000w" sizes="(min-width: 1024px) 30vw, 90vw" alt="Portrait d'Aly-Ba Dramé" width="1000" height="1000" decoding="async" /></span></span>
+            <span class="about__headline-text">et développeur web.</span>
+          </h2>
+
+          <div class="about__grid">
+            <div class="about__intro">
+              <h3 class="about__title" data-split>Rigoureux, et curieux de comprendre ce que je construis.</h3>
+              <p data-reveal>
+                Je m'appelle Aly-Ba Dramé, j'ai 20 ans et je suis titulaire du BTS
+                SIO (Services Informatiques aux Organisations), option SLAM. Je
+                prépare maintenant un double diplôme, Bachelor Informatique et
+                Licence CNAM, à l'ESIEE-IT de Pontoise.
+              </p>
+              <p data-reveal>
+                Mes deux ans d'alternance chez Assystem sont terminés, et je cherche
+                l'entreprise qui m'accueillera pour la suite. Là-bas, j'ai codé tous
+                les jours avec les méthodes d'une équipe d'ingénierie. J'y ai surtout
+                appris à livrer un projet de bout en bout.
+              </p>
+              <p data-reveal>
+                Avant cela, j'ai été formé à l'École d'enseignement technique de
+                l'Armée de l'Air et de l'Espace. J'en garde une discipline de travail
+                et l'habitude de m'adapter vite. Sur un projet, je pars du besoin et
+                je vais jusqu'à la livraison.
+              </p>
+            </div>
+
+            <div class="about__side">
+              <dl class="facts" data-reveal>
+                <div class="fact"><dt>Naissance</dt><dd>19 juin 2006</dd></div>
+                <div class="fact"><dt>Localisation</dt><dd>Paris, France</dd></div>
+                <div class="fact"><dt>Diplôme</dt><dd>BTS SIO, obtenu en 2026</dd></div>
+                <div class="fact"><dt>Formation</dt><dd>Bachelor Info. + Licence CNAM, ESIEE-IT</dd></div>
+                <div class="fact"><dt>Expérience</dt><dd>2 ans d'alternance, Assystem</dd></div>
+                <div class="fact"><dt>Statut</dt><dd>En recherche d'alternance</dd></div>
+                <div class="fact"><dt>Email</dt><dd><a href="mailto:dramealyba@gmail.com">dramealyba@gmail.com</a></dd></div>
+                <div class="fact"><dt>Téléphone</dt><dd><a href="tel:+33782306535">+33 7 82 30 65 35</a></dd></div>
+              </dl>
+              <a class="btn btn--ghost btn--block about__cv" href="assets/cv/cv-aly-ba-drame.pdf" target="_blank" rel="noopener" data-cursor-text="Ouvrir">
+                <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Voir mon CV<span class="sr-only"> (PDF, 77 Ko, s'ouvre dans un nouvel onglet)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SKILLS ===================== -->
+      <section class="section skills" id="skills" data-theme="auto">
+        <div class="wrap">
+          <h2 class="section__title" data-split>Ce que j'utilise au quotidien</h2>
+          <p class="section__intro" data-reveal>
+            En entreprise comme sur mes projets personnels, de l'interface jusqu'à
+            la base de données.
+          </p>
+
+          <div class="skills__grid">
+            <ul class="skill-rows">
+              <li class="skill-row" data-reveal>
+                <h3 class="skill-row__title">Langages</h3>
+                <p class="skill-row__list">TypeScript, JavaScript, PHP 8, C#, Python, SQL, HTML5, CSS3</p>
+              </li>
+              <li class="skill-row" data-reveal>
+                <h3 class="skill-row__title">Frontend &amp; interfaces</h3>
+                <p class="skill-row__list">React 18, Vite, WPF / XAML, Bootstrap 5, Context API, Responsive design</p>
+              </li>
+              <li class="skill-row" data-reveal>
+                <h3 class="skill-row__title">Backend &amp; API</h3>
+                <p class="skill-row__list">Node.js, Express, PHP MVC, .NET, REST, JWT, async / await</p>
+              </li>
+              <li class="skill-row" data-reveal>
+                <h3 class="skill-row__title">Données &amp; outils</h3>
+                <p class="skill-row__list">PostgreSQL, MySQL / MariaDB, Prisma ORM, PDO, Git, Docker, Caddy</p>
+              </li>
+            </ul>
+
+            <div class="skills__aside">
+              <p class="skills__aside-title">Niveau de maîtrise</p>
+              <div class="bars">
+                <div class="bar" data-reveal>
+                  <div class="bar__top"><span class="bar__name">Développement front-end (React / TS)</span></div>
+                  <div class="bar__track"><span class="bar__fill" data-pct="85" style="--pct: 85%"></span></div>
+                </div>
+                <div class="bar" data-reveal>
+                  <div class="bar__top"><span class="bar__name">Développement back-end (Node / PHP)</span></div>
+                  <div class="bar__track"><span class="bar__fill" data-pct="80" style="--pct: 80%"></span></div>
+                </div>
+                <div class="bar" data-reveal>
+                  <div class="bar__top"><span class="bar__name">Bases de données &amp; SQL</span></div>
+                  <div class="bar__track"><span class="bar__fill" data-pct="82" style="--pct: 82%"></span></div>
+                </div>
+                <div class="bar" data-reveal>
+                  <div class="bar__top"><span class="bar__name">Applications desktop (C# / WPF)</span></div>
+                  <div class="bar__track"><span class="bar__fill" data-pct="75" style="--pct: 75%"></span></div>
+                </div>
+                <div class="bar" data-reveal>
+                  <div class="bar__top"><span class="bar__name">Architecture &amp; bonnes pratiques (MVC, DAO)</span></div>
+                  <div class="bar__track"><span class="bar__fill" data-pct="78" style="--pct: 78%"></span></div>
+                </div>
+                <div class="bar" data-reveal>
+                  <div class="bar__top"><span class="bar__name">Automatisation &amp; scripting (Python)</span></div>
+                  <div class="bar__track"><span class="bar__fill" data-pct="70" style="--pct: 70%"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== PARCOURS ===================== -->
+      <section class="section parcours" id="parcours" data-theme="auto">
+        <div class="wrap">
+          <h2 class="section__title" data-split>Expérience et formation</h2>
+          <p class="section__intro" data-reveal>
+            Une formation technique dans l'armée de l'Air, puis deux ans
+            d'ingénierie logicielle en entreprise.
+          </p>
+
+          <div class="parcours__tabs" role="tablist" aria-label="Parcours" data-reveal>
+            <button class="parcours__tab active" id="tab-exp" type="button" role="tab" aria-selected="true" aria-controls="panel-exp" data-tab="exp">Expérience</button>
+            <button class="parcours__tab" id="tab-edu" type="button" role="tab" aria-selected="false" aria-controls="panel-edu" tabindex="-1" data-tab="edu">Formation</button>
+          </div>
+
+          <div class="timeline active" id="panel-exp" role="tabpanel" aria-labelledby="tab-exp" data-timeline="exp">
+            <article class="tl-item tl-item--now" data-reveal>
+              <p class="tl-date">Depuis 2026, disponible</p>
+              <div>
+                <h3 class="tl-title">En recherche active d'une alternance</h3>
+                <p class="tl-org">Développement full-stack / ingénierie logicielle, Île-de-France</p>
+                <div class="tl-body">
+                  <p>
+                    Mon alternance chez Assystem s'est terminée avec mon BTS SIO. Je
+                    cherche l'entreprise qui m'accueillera pendant mon double diplôme,
+                    Bachelor Informatique et Licence CNAM, à l'ESIEE-IT de Pontoise.
+                  </p>
+                  <ul>
+                    <li>Alternance, disponible tout de suite.</li>
+                    <li>Développeur full-stack (React et TypeScript, Node, PHP, C#), opérationnel après deux ans en entreprise.</li>
+                    <li>Paris et Île-de-France (95, 78, 92, 75), sans contrainte de déplacement.</li>
+                    <li>Des projets livrés de bout en bout, dont <a href="portfolio-details-systrack.html" class="tl-link">SysTrack</a>, un ERP de gestion de stock.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="tl-item" data-reveal>
+              <p class="tl-date">2024 – 2026</p>
+              <div>
+                <h3 class="tl-title">Ingénieur logiciel en apprentissage</h3>
+                <p class="tl-org">Assystem, Saint-Quentin-en-Yvelines (78)</p>
+                <div class="tl-body">
+                  <ul>
+                    <li>Du développement tous les jours pendant deux ans, sur des projets en service, du diagnostic d'un bug jusqu'à sa correction.</li>
+                    <li>Les méthodes d'une équipe d'ingénierie : gestion de versions, revue de code, déploiement.</li>
+                    <li>Deux applications conçues pour Assystem : l'ERP de gestion de stock SysTrack, et Askills pour les compétences des collaborateurs.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="tl-item" data-reveal>
+              <p class="tl-date">2022 – 2024</p>
+              <div>
+                <h3 class="tl-title">Militaire, élève technicien</h3>
+                <p class="tl-org">EETAAE, Saintes, Nouvelle-Aquitaine</p>
+                <div class="tl-body">
+                  <ul>
+                    <li>J'y ai coordonné des équipes et appris à tenir mes responsabilités.</li>
+                    <li>Plusieurs certifications (CATI, FIEQ SAP) dans une école exigeante, qui m'a appris la persévérance.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="timeline" id="panel-edu" role="tabpanel" aria-labelledby="tab-edu" data-timeline="edu">
+            <article class="tl-item" data-reveal>
+              <p class="tl-date">2026 – Présent</p>
+              <div>
+                <h3 class="tl-title">Double Diplôme : Bachelor Informatique &amp; Licence CNAM</h3>
+                <p class="tl-org">ESIEE-IT, Pontoise (95), France</p>
+                <div class="tl-body">
+                  <p>
+                    Cursus bac+3 en alternance qui délivre deux diplômes : le Bachelor
+                    Informatique de l'ESIEE-IT et la Licence du CNAM. On y travaille la
+                    conception d'applications, l'architecture, les bases de données, le
+                    DevOps et la gestion de projet. Je cherche l'entreprise qui
+                    m'accueillera pour ce cursus.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="tl-item" data-reveal>
+              <p class="tl-date">2024 – 2026, obtenu</p>
+              <div>
+                <h3 class="tl-title">BTS Services Informatiques aux Organisations</h3>
+                <p class="tl-org">Ingetis, Paris 5e, France</p>
+                <div class="tl-body">
+                  <p>
+                    Diplôme obtenu en 2026. Une formation bac+2 qui alterne cours et
+                    entreprise : c'est elle qui m'a orienté vers le développement.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="tl-item" data-reveal>
+              <p class="tl-date">2022 – 2024</p>
+              <div>
+                <h3 class="tl-title">Baccalauréat technologique STI2D, spécialité SIN</h3>
+                <p class="tl-org">EETAAE, Saintes, Nouvelle-Aquitaine</p>
+                <div class="tl-body">
+                  <p>
+                    Obtenu à l'École d'enseignement technique de l'Armée de l'Air et
+                    de l'Espace, spécialité Systèmes d'information et numérique. J'y ai
+                    acquis mes bases techniques, et une discipline de travail qui me
+                    sert encore.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== PROJECTS ===================== -->
+      <section class="section work" id="projects" data-theme="auto">
+        <div class="wrap">
+          <h2 class="section__title" data-split>Projets en entreprise, à l'école et en solo</h2>
+          <p class="section__intro" data-reveal>
+            Chaque projet a été mené de bout en bout. SysTrack se teste
+            directement dans le navigateur.
+          </p>
+
+          <div class="proj__filters" data-reveal role="group" aria-label="Filtrer les projets">
+            <button class="proj__filter active" type="button" aria-pressed="true" data-filter="all">Tout</button>
+            <button class="proj__filter" type="button" aria-pressed="false" data-filter="entreprise">Entreprise</button>
+            <button class="proj__filter" type="button" aria-pressed="false" data-filter="ecole">École</button>
+            <button class="proj__filter" type="button" aria-pressed="false" data-filter="perso">Personnel</button>
+          </div>
+
+          <div class="proj__grid" id="proj-grid">
+            <!-- ===== SysTrack : projet phare (démo interactive) ===== -->
+            <article class="proj-card proj-card--featured" data-cat="entreprise">
+              <div class="feat__visual vt-systrack" data-mask="card">
+                <div class="mask__inner feat__stage">
+                  <img class="feat__banner" src="assets/img/portfolio/systrack-banner-960.webp" srcset="assets/img/portfolio/systrack-banner-480.webp 480w, assets/img/portfolio/systrack-banner-960.webp 960w, assets/img/portfolio/systrack-banner.webp 1600w" sizes="(min-width: 1024px) 56vw, 100vw" alt="SysTrack : ERP, pilotage, performance" width="1600" height="875" loading="lazy" decoding="async" />
+                </div>
+              </div>
+
+              <div class="feat__body">
+                <h3 class="feat__title">SysTrack</h3>
+                <p class="feat__kicker">ERP métier de gestion de stock et de préparation de matériel</p>
+                <p class="proj-card__cat">Entreprise, Assystem</p>
+                <p class="feat__desc">
+                  Application web complète conçue et développée de A à Z : catalogue
+                  d'équipements, stock suivi par projet, préparations de
+                  commande, kits métier, RMA, QR codes et génération automatique des
+                  bons de livraison au format Excel. Authentification OIDC, rôles
+                  RBAC, API REST sécurisée et déploiement conteneurisé.
+                </p>
+                <p class="proj-card__tags">React 19, TypeScript, Node / Express, Prisma, PostgreSQL, Logto OIDC, TailwindCSS, Docker</p>
+                <div class="feat__foot">
+                  <a href="portfolio-details-systrack.html#minitrack" class="btn btn--primary" data-cursor-text="Tester" data-transition>
+                    <i class="bi bi-play-circle" aria-hidden="true"></i> Tester MiniTrack
+                  </a>
+                  <a href="portfolio-details-systrack.html" class="link-arrow" data-cursor data-transition>Voir le projet</a>
+                </div>
+                <p class="feat__hint">La démo tourne dans le navigateur, sans compte ni serveur.</p>
+              </div>
+            </article>
+
+            <!-- Askills -->
+            <article class="proj-card proj-row" data-cat="entreprise" data-mask-hover>
+              <div class="proj-row__head">
+                <h3 class="proj-row__title"><a href="portfolio-details.html" data-transition>Askills</a></h3>
+                <p class="proj-card__cat">Entreprise, Assystem</p>
+              </div>
+              <p class="proj-row__desc">
+                Application full-stack de gestion des compétences et des
+                collaborateurs, développée pour Assystem. Elle centralise les
+                données et affiche des tableaux de bord en temps réel.
+              </p>
+              <p class="proj-card__tags">React 18, TypeScript, Node / Express, PostgreSQL, Prisma, JWT, Docker</p>
+              <figure class="proj-row__thumb vt-askills" data-mask="row"><img src="assets/img/AskillsLogoRed-512.webp" srcset="assets/img/AskillsLogoRed-512.webp 512w, assets/img/AskillsLogoRed.webp 1024w" sizes="(min-width: 1024px) 30vw, 100vw" alt="Askills : gestion des compétences" width="1024" height="1024" loading="lazy" decoding="async" /></figure>
+              <a href="portfolio-details.html" class="link-arrow proj-row__link" data-cursor-text="Voir" data-transition aria-label="Voir le projet Askills">Voir le projet</a>
+            </article>
+
+            <!-- AutoManage ERP -->
+            <article class="proj-card proj-row" data-cat="ecole" data-mask-hover>
+              <div class="proj-row__head">
+                <h3 class="proj-row__title"><a href="portfolio-details-erp.html" data-transition>AutoManage ERP</a></h3>
+                <p class="proj-card__cat">École</p>
+              </div>
+              <p class="proj-row__desc">
+                ERP de location de véhicules construit en PHP natif orienté objet,
+                sans framework : architecture MVC, pattern DAO, requêtes préparées
+                et sécurité des données de bout en bout.
+              </p>
+              <p class="proj-card__tags">PHP 8 OO, MVC, Pattern DAO, PDO, MySQL, Sessions</p>
+              <figure class="proj-row__thumb vt-erp" data-mask="row"><img src="assets/img/portfolio/erp-dashboard-960.webp" srcset="assets/img/portfolio/erp-dashboard-480.webp 480w, assets/img/portfolio/erp-dashboard-960.webp 960w, assets/img/portfolio/erp-dashboard.webp 1918w" sizes="(min-width: 1024px) 30vw, 100vw" alt="AutoManage ERP : tableau de bord" width="1918" height="916" loading="lazy" decoding="async" /></figure>
+              <a href="portfolio-details-erp.html" class="link-arrow proj-row__link" data-cursor-text="Voir" data-transition aria-label="Voir le projet AutoManage ERP">Voir le projet</a>
+            </article>
+
+            <!-- Borne C# -->
+            <article class="proj-card proj-row" data-cat="ecole" data-mask-hover>
+              <div class="proj-row__head">
+                <h3 class="proj-row__title"><a href="portfolio-details-borne.html" data-transition>Borne de commande C#</a></h3>
+                <p class="proj-card__cat">École</p>
+              </div>
+              <p class="proj-row__desc">
+                Application client lourd de borne de commande développée de A à Z
+                en C# / WPF : architecture en couches, back-office d'administration,
+                rôles utilisateurs et persistance locale sécurisée.
+              </p>
+              <p class="proj-card__tags">C# / .NET, WPF, XAML, MariaDB, BCrypt, async/await</p>
+              <figure class="proj-row__thumb vt-borne" data-mask="row"><img src="assets/img/portfolio/borne-1-960.webp" srcset="assets/img/portfolio/borne-1-480.webp 480w, assets/img/portfolio/borne-1-960.webp 960w, assets/img/portfolio/borne-1.webp 1356w" sizes="(min-width: 1024px) 30vw, 100vw" alt="Borne de commande C#" width="1356" height="950" loading="lazy" decoding="async" /></figure>
+              <a href="portfolio-details-borne.html" class="link-arrow proj-row__link" data-cursor-text="Voir" data-transition aria-label="Voir le projet Borne de commande C#">Voir le projet</a>
+            </article>
+
+            <!-- Pylote Photomatique -->
+            <article class="proj-card proj-row" data-cat="perso">
+              <div class="proj-row__head">
+                <h3 class="proj-row__title">Pylote Photomatique</h3>
+                <p class="proj-card__cat">Personnel</p>
+              </div>
+              <p class="proj-row__desc">
+                Pilote autonome écrit en Python pour automatiser la capture photo.
+                Un projet personnel, pensé pour être fiable et se configurer sans
+                toucher au code.
+              </p>
+              <p class="proj-card__tags">Python, Automatisation, Scripting, Configurable</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SERVICES ===================== -->
+      <section class="section services" id="services" data-theme="auto">
+        <div class="wrap">
+          <h2 class="section__title" data-split>Ce que je peux construire pour vous.</h2>
+          <p class="section__intro" data-reveal>
+            De l'idée au déploiement, pour le web comme pour le poste de travail.
+          </p>
+
+          <ol class="service-rows">
+            <li class="service" data-reveal>
+              <h3 class="service__title">Développement web full-stack</h3>
+              <p class="service__desc">Des applications web rapides et responsives, de l'interface jusqu'à l'API.</p>
+              <p class="service__list">Front-end React / TypeScript, API Node.js / Express ou PHP, Interfaces responsives &amp; accessibles</p>
+            </li>
+            <li class="service" data-reveal>
+              <h3 class="service__title">Applications logicielles &amp; desktop</h3>
+              <p class="service__desc">Des logiciels métier en client lourd, faciles à maintenir.</p>
+              <p class="service__list">Applications C# / .NET (WPF), Automatisation &amp; scripts Python, Architecture en couches</p>
+            </li>
+            <li class="service" data-reveal>
+              <h3 class="service__title">Bases de données &amp; API</h3>
+              <p class="service__desc">Des données bien structurées et protégées, prêtes pour vos applications.</p>
+              <p class="service__list">Modélisation PostgreSQL / MySQL, ORM (Prisma) &amp; accès via PDO/DAO, API REST sécurisées (JWT)</p>
+            </li>
+            <li class="service" data-reveal>
+              <h3 class="service__title">Architecture &amp; bonnes pratiques</h3>
+              <p class="service__desc">Une structure claire et un code lisible, pour des projets qui durent.</p>
+              <p class="service__list">Patterns MVC &amp; DAO, Sécurité (sanitization, BCrypt, JWT), Conteneurisation Docker &amp; déploiement</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===================== CONTACT ===================== -->
+      <section class="section contact" id="contact" data-theme="auto">
+        <div class="wrap">
+          <h2 class="contact__cta" data-split>Écrivez-moi pour une alternance ou un projet <span class="contact__rule" aria-hidden="true"></span></h2>
+          <p class="section__intro" data-reveal>
+            Pour une alternance à la rentrée 2026, un projet ou juste une question,
+            je réponds vite.
+          </p>
+
+          <div class="contact__grid">
+            <div class="contact__side" data-reveal>
+              <h3 class="contact__title">En recherche d'alternance, disponible immédiatement.</h3>
+              <p class="contact__lead">
+                Je cherche une alternance en développement full-stack pour mon
+                Bachelor Informatique et Licence CNAM à l'ESIEE-IT. Pour un poste ou
+                pour parler technique, contactez-moi comme vous préférez.
+              </p>
+
+              <article class="cv-card">
+                <div class="cv-card__thumb" aria-hidden="true"><i class="bi bi-file-earmark-pdf"></i><span>CV</span></div>
+                <div class="cv-card__body">
+                  <h3 class="cv-card__title">Mon CV : développeur full-stack</h3>
+                  <p class="cv-card__meta">PDF, 77 Ko, mis à jour en 2026</p>
+                  <div class="cv-card__actions">
+                    <a class="btn btn--primary btn--sm" href="assets/cv/cv-aly-ba-drame.pdf" target="_blank" rel="noopener" data-cursor-text="Ouvrir"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Voir le CV<span class="sr-only"> (PDF, 77 Ko, s'ouvre dans un nouvel onglet)</span></a>
+                    <a class="btn btn--ghost btn--sm" href="assets/cv/cv-aly-ba-drame.pdf" download="CV_Aly-Ba_Drame_2026_Developpeur_FullStack.pdf"><i class="bi bi-download" aria-hidden="true"></i> Télécharger<span class="sr-only"> le CV (PDF, 77 Ko)</span></a>
+                  </div>
+                </div>
+              </article>
+
+              <ul class="contact__info">
+                <li><a class="info-row" href="mailto:dramealyba@gmail.com" data-cursor><span class="info-row__k">Email</span><span class="info-row__v">dramealyba@gmail.com</span></a></li>
+                <li><a class="info-row" href="tel:+33782306535" data-cursor><span class="info-row__k">Téléphone</span><span class="info-row__v">+33 7 82 30 65 35</span></a></li>
+                <li><a class="info-row" href="https://www.linkedin.com/in/aly-ba-drame-282735309/" target="_blank" rel="noopener" data-cursor><span class="info-row__k">LinkedIn</span><span class="info-row__v">aly-ba-drame</span></a></li>
+                <li><span class="info-row"><span class="info-row__k">Localisation</span><span class="info-row__v">Cormeilles-en-Parisis, Paris (95/Île-de-France)</span></span></li>
+              </ul>
+            </div>
+
+            <div class="contact__form" data-reveal>
+              <form id="contact-form" class="form" action="https://formspree.io/f/xnjowgel" method="POST" aria-describedby="contact-privacy">
+                <p id="contact-privacy" class="form__privacy">Vos nom, adresse e-mail, objet et message sont transmis à Formspree pour me permettre de vous répondre. Vous pouvez aussi me contacter directement par e-mail.</p>
+                <div class="form__grid">
+                  <div class="field">
+                    <label for="name">Votre nom</label>
+                    <input id="name" type="text" name="name" placeholder="Jean Dupont" autocomplete="name" required />
+                  </div>
+                  <div class="field">
+                    <label for="email">Votre email</label>
+                    <input id="email" type="email" name="email" placeholder="jean@exemple.com" autocomplete="email" inputmode="email" required />
+                  </div>
+                  <div class="field full">
+                    <label for="subject">Objet</label>
+                    <input id="subject" type="text" name="subject" placeholder="Sujet de votre message" required />
+                  </div>
+                  <div class="field full">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6" placeholder="Parlez-moi de votre projet…" required></textarea>
+                  </div>
+                </div>
+                <div class="form__foot">
+                  <button type="submit" class="btn btn--primary" data-cursor>Envoyer le message <i class="bi bi-send" aria-hidden="true"></i></button>
+                  <div class="form__status" role="status" aria-live="polite">
+                    <span class="form__msg loading">Envoi en cours…</span>
+                    <span class="form__msg error"></span>
+                    <span class="form__msg success">Message envoyé. Je vous réponds au plus vite.</span>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="site-footer" id="footer" data-theme="auto">
+      <div class="wrap">
+        <div class="site-footer__top">
+          <h2 class="site-footer__big">Une alternance à me proposer ?</h2>
+          <div class="site-footer__cta">
+            <a href="#contact" class="btn btn--primary" data-cursor>Me contacter</a>
+            <p class="site-footer__note"><span data-clock>Paris</span></p>
+          </div>
+        </div>
+
+        <div class="site-footer__links">
+          <div class="site-footer__col">
+            <h3>Navigation</h3>
+            <a href="#about">À propos</a>
+            <a href="#skills">Compétences</a>
+            <a href="#parcours">Parcours</a>
+            <a href="#projects">Projets</a>
+            <a href="#services">Services</a>
+          </div>
+          <div class="site-footer__col">
+            <h3>Contact</h3>
+            <a href="mailto:dramealyba@gmail.com">dramealyba@gmail.com</a>
+            <a href="tel:+33782306535">+33 7 82 30 65 35</a>
+            <a href="assets/cv/cv-aly-ba-drame.pdf" target="_blank" rel="noopener">CV (PDF)<span class="sr-only">, 77 Ko, s'ouvre dans un nouvel onglet</span></a>
+            <p>Cormeilles-en-Parisis, France</p>
+            <a href="https://www.linkedin.com/in/aly-ba-drame-282735309/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>© <span id="year">2026</span> Aly-Ba Dramé. Tous droits réservés.</span>
+          <a href="#hero" class="site-footer__top-link">Retour en haut</a>
+        </div>
+      </div>
+    </footer>
+
+    <a href="#hero" class="scroll-top" id="scroll-top" aria-label="Remonter en haut"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+
+    <!-- Libraries served locally -->
+    <script defer src="assets/vendor/gsap-3.12.5/gsap.min.js"></script>
+    <script defer src="assets/vendor/gsap-3.12.5/ScrollTrigger.min.js"></script>
+    <script defer src="assets/vendor/lenis-1.0.42/lenis.min.js"></script>
+
+    <!-- Main script -->
+    <script type="module" src="assets/js/portfolio.js"></script>
+    <script type="module" src="assets/js/hero3d.js"></script>
+  </body>
+</html>
